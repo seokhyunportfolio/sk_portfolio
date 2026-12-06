@@ -33,7 +33,8 @@
   document.querySelectorAll('.fade').forEach(el => io.observe(el));
 
   // scroll-linked image motion (Wix "grow" / "shrink" effects)
-  const grows = [...document.querySelectorAll('.grow, .list .pic')];
+  const grows = [...document.querySelectorAll('.grow')];
+  const pics = [...document.querySelectorAll('.list .pic')];
   const cols = [...document.querySelectorAll('.col')];
   const tick = () => {
     if (rm) return;
@@ -44,6 +45,13 @@
       const p = Math.min(1, Math.max(0, (H - r.top) / (H * 0.9)));
       el.style.setProperty('--k', (1.25 - p * 0.25).toFixed(3));
     }
+    for (const el of pics) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > H + 100) continue;
+      // 1 = small at the bottom of the cell (row just entering), 0 = fills the cell
+      const p = Math.min(1, Math.max(0, (r.top - H * 0.12) / (H * 0.8)));
+      el.style.setProperty('--r', (p * p).toFixed(3));
+    }
     for (const el of cols) {
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (H * 0.25 - r.top) / H));
@@ -53,6 +61,21 @@
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
   addEventListener('resize', tick);
   tick();
+
+  // home: the face illustration follows the cursor
+  const face = document.querySelector('.face');
+  if (face && !rm && matchMedia('(pointer:fine)').matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const home = () => { const r = face.getBoundingClientRect(); return { cx: r.left + r.width / 2 - x, cy: r.top + r.height / 2 - y }; };
+    const step = () => {
+      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+      face.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+    const hero = face.closest('section');
+    hero.addEventListener('mousemove', e => { const h = home(); tx = e.clientX - h.cx; ty = e.clientY - h.cy; if (!raf) raf = requestAnimationFrame(step); });
+    hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+  }
 
   // footer "Say Hi" faces
   const ft = document.querySelector('.gft');

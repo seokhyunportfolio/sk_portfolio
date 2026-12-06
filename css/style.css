@@ -61,6 +61,7 @@ p{margin:0}
 /* ---------- hero ---------- */
 .hero{position:relative;height:calc(800*var(--u));overflow:hidden}
 .hero>img,.hero>video{width:100%;height:100%;object-fit:cover}
+.face{z-index:5;pointer-events:none;will-change:transform}
 
 /* ---------- page title / footer summary / next project ---------- */
 .pt{background:var(--pt-bg);color:var(--pt-ink);padding:calc(44*var(--u)) calc(24*var(--u)) calc(59*var(--u))}
@@ -91,14 +92,17 @@ p{margin:0}
 .list .num{position:absolute;left:calc(13*var(--u));top:calc(12*var(--u))}
 .list .nm{position:absolute;left:calc(13*var(--u));top:calc(45*var(--u));font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:calc(25*var(--u));line-height:calc(32.5*var(--u));letter-spacing:calc(-1.25*var(--u))}
 .list .arr{position:absolute;left:calc(13*var(--u));width:calc(60*var(--u));height:calc(60*var(--u));border:1px solid #000;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
-.list .arr svg{width:calc(30*var(--u))}
+.list .arr svg{width:calc(30*var(--u));transition:transform .3s ease}
+.list .row:hover .arr svg{transform:rotate(90deg)}
 .list .row:hover .arr{background:#000;color:#fff}
 .list .ty{position:absolute;left:calc(var(--tx)*var(--u));top:calc(12*var(--u))}
 .list .yr{position:absolute;left:calc(var(--yx)*var(--u));top:calc(12*var(--u))}
 .cap{font-size:calc(16*var(--u));line-height:calc(25.6*var(--u));letter-spacing:calc(-.8*var(--u));white-space:pre-line}
 .cap .sub{display:block;margin-top:calc(4*var(--u))}
 .list .pic{position:absolute;left:calc(var(--px)*var(--u));top:calc(var(--py)*var(--u));width:calc(var(--pw)*var(--u));height:calc(var(--ph)*var(--u));overflow:hidden;background:#f0f0f0}
-.list .pic img,.list .pic video{width:100%;height:100%;object-fit:cover;transform:scale(var(--k,1));transition:transform .2s linear}
+.list .pic{overflow:visible;background:none}
+.list .pic>*{width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;transform:translateY(calc(var(--r,1)*18%)) scale(calc(1 - var(--r,1)*.62));will-change:transform}
+.list .pic.ph0{background:none}.list .pic.ph0>i{display:block;background:#8a8a8a}
 .cols3{position:absolute;inset:0;pointer-events:none}
 .cols3 i{position:absolute;top:0;bottom:0;border-left:.6px solid #000}
 
@@ -138,7 +142,7 @@ p{margin:0}
 .grow{overflow:hidden}
 .grow>img,.grow>video{transform:scale(var(--k,1.15));transition:transform .15s linear}
 .col>img,.col>video{transform:scale(var(--k,1));transform-origin:50% 100%}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}.grow>img,.grow>video,.col>img,.col>video,.list .pic img{transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}.grow>img,.grow>video,.col>img,.col>video,.list .pic>*,.face{transform:none!important}}
 
 /* ---------- phones: stack the canvas ---------- */
 @media (max-width:700px){

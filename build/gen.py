@@ -264,7 +264,7 @@ def list_rows(items, rh, pic, tx, yx, arrow_y, root):
         rows.append(f'''<a class="row" href="{root}projects/{it['slug']}.html" style="--rh:{rh};--tx:{tx};--yx:{yx};--px:{px};--py:{py};--pw:{pw};--ph:{ph}">
 <span class="num cap">[ {i:02d} ]</span><span class="nm">{esc(it.get('label', P['name']))}</span>
 <span class="arr" style="top:calc({arrow_y}*var(--u))" aria-hidden="true">{ARROW}</span>
-<span class="pic"{"" if media else ' style="background:#8a8a8a"'}>{media}</span>
+<span class="pic{"" if media else " ph0"}">{media or "<i></i>"}</span>
 <span class="ty cap">[ Type ]<span class="sub">{esc(it['type'])}</span></span>
 <span class="yr cap">[ Year ]<span class="sub">{esc(it['year'])}</span></span>
 </a>''')
@@ -277,7 +277,7 @@ def home():
 <section class="cv" style="--h:798;background:#fff;border-bottom:.6px solid #000">
 {box(0, 216, 1262, 252, '', inner=media_vid('V:312506_5c826d49abf04eb28d26c940d5406e97', 'W:312506_5c826d49abf04eb28d26c940d5406e97f000.jpg'))}
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ky( )n — Seokhyun Yoon, brand designer and 2D motion artist based in London</h1>
-{box(571, 665, 118, 109, 'fade fit-contain', inner=media_img('W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png', 'Illustrated self-portrait'))}
+{box(571, 665, 118, 109, 'fit-contain face', inner=media_img('W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png', 'Illustrated self-portrait'))}
 </section>
 <section class="list" style="position:relative">
 <div class="cols3"><i style="left:calc(420*var(--u))"></i><i style="left:calc(841*var(--u))"></i></div>
