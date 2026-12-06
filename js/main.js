@@ -35,7 +35,7 @@
 
   // ---------- per-page effects (run on load and after every page change) ----------
   let cleanups = [];
-  let grows = [], pics = [], cols = [];
+  let grows = [], pics = [], cols = [], stack = [];
 
   const tick = () => {
     if (rm) return;
@@ -53,6 +53,15 @@
       const p = Math.min(1, Math.max(0, (r.top - H * 0.12) / (H * 0.8)));
       el.style.setProperty('--r', (p * p).toFixed(3));
       el.parentElement.style.setProperty('--t', (p * H * 0.22).toFixed(1));
+    }
+    // Work list: each row starts tucked under the row above and slides out as it rises
+    if (stack.length && innerWidth > 700) {
+      for (const el of stack) {
+        const o = el._o || 0;
+        const top = el.getBoundingClientRect().top + o; // position without the offset
+        const n = Math.min(el.offsetHeight * 0.85, Math.max(0, (top - H * 0.41) * 0.32));
+        if (Math.abs(n - o) > 0.2) { el._o = n; el.style.transform = n ? `translateY(${(-n).toFixed(1)}px)` : ''; }
+      }
     }
     for (const el of cols) {
       const r = el.getBoundingClientRect();
@@ -96,6 +105,8 @@
     grows = [...root.querySelectorAll('.grow')];
     pics = [...root.querySelectorAll('.list .pic')];
     cols = [...root.querySelectorAll('.col')];
+    stack = [...root.querySelectorAll('.list.stack .row')];
+    stack.forEach((el, i) => { el.style.position = 'relative'; el.style.zIndex = String(stack.length - i); });
     tick();
 
     // home: the face illustration follows the cursor

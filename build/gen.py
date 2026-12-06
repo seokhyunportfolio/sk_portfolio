@@ -300,7 +300,7 @@ def work():
     body = f'''{header('Work', root)}
 <main>
 <section class="cv" style="--h:299;border-bottom:.6px solid #000">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Work')}</section>
-<section class="list" style="position:relative">
+<section class="list stack" style="position:relative">
 {list_rows(WORK, 202.7, (564, 13, 133, 177), 840, 1073, 128, root)}
 </section>
 </main>
