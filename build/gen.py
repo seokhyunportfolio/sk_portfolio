@@ -55,9 +55,10 @@ def text_html(t):
 def media_img(ref, alt='', lazy=True):
     return f'<img src="{img_url(ref)}" alt="{esc(alt)}"{" loading=\"lazy\"" if lazy else ""}>'
 
-def media_vid(ref, poster=None):
+def media_vid(ref, poster=None, rate=None):
     p = f' poster="{img_url(poster)}"' if poster else ''
-    return f'<video src="{vid_url(ref)}"{p} muted loop playsinline autoplay preload="metadata"></video>'
+    r = f' data-rate="{rate}"' if rate else ''
+    return f'<video src="{vid_url(ref)}"{p}{r} muted loop playsinline autoplay preload="metadata"></video>'
 
 def placeholder(x, y, w, h, name, fx=''):
     """Grey box. If assets/<name> exists the real image is used instead."""
@@ -111,7 +112,8 @@ def parse_sections(spec, figma=False):
             e = box(x, y, w, h, (fx or 'fade') + fit, inner=media_img(args[0], txt))
         elif kind == 'V':
             poster = next((a for a in args[1:] if a.startswith(('W:', 'assets/'))), None)
-            e = box(x, y, w, h, fx or 'fade', inner=media_vid(args[0], poster))
+            rate = next((a[5:] for a in args if a.startswith('rate=')), None)
+            e = box(x, y, w, h, fx or 'fade', inner=media_vid(args[0], poster, rate))
         elif kind == 'L':
             c = args[0] if args else (cur['lc'] or '#000')
             e = box(x, y, w, h, 'vl' if w <= 2 else 'hl', f'--lc:{c};height:{"auto" if w > 2 else ""}')

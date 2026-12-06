@@ -143,6 +143,13 @@
     go(0);
   });
 
+  // per-video playback speed (data-rate)
+  document.querySelectorAll('video[data-rate]').forEach(v => {
+    const r = parseFloat(v.dataset.rate) || 1;
+    const set = () => { v.defaultPlaybackRate = r; v.playbackRate = r; };
+    set(); v.addEventListener('loadedmetadata', set); v.addEventListener('play', set);
+  });
+
   // keep muted looping videos playing only when visible
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }));
   document.querySelectorAll('video[autoplay]').forEach(v => vio.observe(v));
