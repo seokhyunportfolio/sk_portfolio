@@ -187,6 +187,9 @@ def site_footer(root, faces):
 <div class="copy">© 2024 by SEOKHYUN YOON.</div>
 </footer>'''
 
+import hashlib
+VER = hashlib.md5((open(os.path.join(ROOT,'css/style.css')).read()+open(os.path.join(ROOT,'js/main.js')).read()).encode()).hexdigest()[:8]
+
 def doc(title, body, root, page_bg='#fff', desc=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -196,14 +199,14 @@ def doc(title, body, root, page_bg='#fff', desc=''):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc or 'Seokhyun Yoon — London-based graphic designer: branding, UX/UI and motion.')}">
 <link rel="icon" href="{img_url('W:312506_602515b2c614433482e1e9016698f92d~mv2.png', 64)}">
-<link rel="stylesheet" href="{root}css/style.css">
+<link rel="stylesheet" href="{root}css/style.css?v={VER}">
 <style>body{{--page-bg:{page_bg}}}</style>
 </head>
 <body>
 <div class="site">
 {body}
 </div>
-<script src="{root}js/main.js" defer></script>
+<script src="{root}js/main.js?v={VER}" defer></script>
 </body>
 </html>
 '''
