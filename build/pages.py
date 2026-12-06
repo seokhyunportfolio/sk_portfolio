@@ -419,7 +419,7 @@ L 0,7651,1262,1 #2b8a5c
 # ---------- home list (Wix "Home" repeater, in priority order) ----------
 HOME = [
     dict(slug='noat', type=NOAT5.replace('Visual Identity\nVerbal Identity', 'Visual & Verbal Identity'), year='Q4 2025 - Q4 2026', vid='assets/home/noat-hand.mp4', img='assets/home/noat-hand.jpg'),
-    dict(slug='threshold-network', type=VI4, year='Q4 2025', img='assets/home/threshold-thumb.jpg'),
+    dict(slug='threshold-network', type=VI4, year='Q4 2025', img='assets/home/threshold-laptop.jpg'),
     dict(slug='imone-korean-bbq', type='Full Brand Identity\nVideo Editing\nLogo Design\nMenu Design', year='Q1 2024', img='W:312506_02ca66decd37448e84a7621c2a2d2787~mv2.jpg'),
     dict(slug='rok-army-summer', type='Illustration', year='Q2 2022', img='W:312506_84b54bd9d8fc4ff6b158df92ba892328~mv2.jpg'),
     dict(slug='samsung-gamer-training', type='Visual Identity\n2D Motion', year='Q3 2023', vid='V:312506_01bbbba690214d3caf68476270c2d85d', img='W:312506_01bbbba690214d3caf68476270c2d85df000.jpg'),
