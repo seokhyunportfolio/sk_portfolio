@@ -106,7 +106,8 @@ p{margin:0}
 .list .pic>*{width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;transform:translateY(calc(var(--r,1)*18%)) scale(calc(1 - var(--r,1)*.62));will-change:transform}
 .list .pic.ph0{background:none}.list .pic.ph0>i{display:block;background:#8a8a8a}
 .cols3{position:absolute;inset:0;pointer-events:none}
-.list.stack .row{background:var(--page-bg,#fff);will-change:transform}
+.list.stack .row{background:var(--page-bg,#fff);will-change:transform;overflow:hidden}
+.list.stack .row>span:not(.pic){transform:none}
 .cols3 i{position:absolute;top:0;bottom:0;border-left:.6px solid #000}
 
 /* ---------- footer (home/work/about) ---------- */
