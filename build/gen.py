@@ -178,7 +178,6 @@ def header(active, root):
     return f'''<header class="hdr">
 <a class="logo" href="{root}index.html" aria-label="Home">{media_img("W:312506_602515b2c614433482e1e9016698f92d~mv2.png", "ky( )n", False)}</a>
 <nav class="menu" aria-label="Main">{menu}</nav>
-<div class="ticker" aria-label="{phrase}"><div class="run">{run}</div></div>
 <div class="player" data-src="https://music.wixstatic.com/mp3/312506_1bdb24e55c25427da6280a6360641aa7.mp3"><button type="button" aria-label="Play music"></button><div class="bar"><b></b></div><div class="cov" style="background-image:url({img_url("W:312506_8aa161d42ee24b05b16e4e9330b5a6dc~mv2.jpeg", 200)})"></div></div>
 </header>'''
 
