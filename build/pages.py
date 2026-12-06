@@ -112,7 +112,7 @@ P 32,2200,1664,1000 threshold/06-studio.jpg
 S 1385 #f7f7f7
 T 32,80,194,23 fl #2f2f2f :: One System, Every Page
 T 276,80,630,92 fb #2f2f2f :: Beyond the homepage, we carried the system across the wider site, from the Vision and Developer pages to a dedicated space for institutions. Each page speaks to a different audience, but shares the same circles, line work and quiet confidence, so Threshold feels like one brand wherever you land.
-CAR 0,222,1728,1083 gap=0 ch=1000 dots=0 cells=1728,1728,1728 names=threshold/07-page-1.jpg,threshold/07-page-2.jpg,threshold/07-page-3.jpg
+CAR 0,222,1728,1083 gap=0 ch=1000 cells=1728,1728,1728,1728 names=threshold/07-page-1.jpg,threshold/07-page-2.jpg,threshold/07-page-3.jpg,threshold/07-page-4.jpg
 S 2027 #f7f7f7
 T 32,80,386,23 fl #2f2f2f :: BTC Transformation
 T 32,115,386,115 fb #2f2f2f :: To show Bitcoin becoming something more useful, we borrowed from a bitmap aesthetic. Pixel-built marks and a circuit-like diagram in monospaced type trace how tBTC flows into lending, derivatives, stablecoins and payments.
