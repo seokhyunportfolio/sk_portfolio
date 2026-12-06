@@ -1,0 +1,337 @@
+"""Builds the static site from the page specs in pages.py.
+
+Run:  python3 build/gen.py      (from the site folder)
+"""
+import html, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from pages import PAGES, ORDER, HOME, WORK, ABOUT, FACES
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W_IMG = 'https://static.wixstatic.com/media/'
+W_VID = 'https://video.wixstatic.com/video/'
+FIG = 1262 / 1728  # Figma 1728 frame -> 1262 canvas
+
+STY = {  # name: (family class, size, line-height, letter-spacing)
+    'cap16': ('R', 16, 25.6, -.8), 'cap12': ('R', 12, 19.2, 0), 'h25': ('M', 25, 32.5, -1.25),
+    'big130': ('M', 130, 117, -9.1), 'cap35': ('R', 35, 42, -1.75), 'lbl15': ('L', 15, 21, -.75),
+    'lbl15n': ('L', 15, 21, 0), 'army15': ('M', 15, 24, -.75),
+    # Figma styles, in Figma px (scaled on figma pages)
+    'fl': ('M', 18, 23.4, -.18), 'fb': ('R', 18, 23.4, -.18),
+}
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+def img_url(ref, w=1600):
+    if ref.startswith('W:'):
+        f = ref[2:]
+        if f.endswith('.gif'):
+            return W_IMG + f
+        ext = f.rsplit('.', 1)[-1]
+        return f'{W_IMG}{f}/v1/fit/w_{w},h_{w},q_85,enc_auto/file.{ext}'
+    return ref
+
+def vid_url(ref):
+    v = ref[2:]
+    return W_VID + (v if '/' in v else v + '/720p/mp4/file.mp4')
+
+def fmt(n):
+    return ('%.1f' % n).rstrip('0').rstrip('.')
+
+def box(x, y, w, h, cls='', extra='', inner=''):
+    return (f'<div class="a {cls}" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};{extra}">'
+            f'{inner}</div>')
+
+def text_html(t):
+    # inline links written as [label](url)
+    out = esc(t).replace('\\n', '\n')
+    out = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', out)
+    return out
+
+def media_img(ref, alt='', lazy=True):
+    return f'<img src="{img_url(ref)}" alt="{esc(alt)}"{" loading=\"lazy\"" if lazy else ""}>'
+
+def media_vid(ref, poster=None):
+    p = f' poster="{img_url(poster)}"' if poster else ''
+    return f'<video src="{vid_url(ref)}"{p} muted loop playsinline autoplay preload="metadata"></video>'
+
+def placeholder(x, y, w, h, name, fx=''):
+    """Grey box. If assets/<name> exists the real image is used instead."""
+    path = os.path.join(ROOT, 'assets', name)
+    if os.path.exists(path):
+        return box(x, y, w, h, fx, inner=f'<img src="{{ROOT}}assets/{name}" alt="" loading="lazy">')
+    return box(x, y, w, h, 'ph', f'', inner='') .replace('class="a ph"', f'class="a ph {fx}" data-name="{esc(name)}"')
+
+def parse_sections(spec, figma=False):
+    """spec lines -> list of (h, bg, extra, [element html])"""
+    secs = []
+    cur = None
+    k = FIG if figma else 1
+    for raw in spec.strip('\n').split('\n'):
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        kind, rest = line.split(' ', 1)
+        if kind == 'S':
+            parts = rest.split()
+            if figma:
+                top, h = 0, float(parts[0])
+            else:
+                top, h = map(float, parts[0].split(','))
+            bg = parts[1] if len(parts) > 1 else 'transparent'
+            lc = next((p[3:] for p in parts[2:] if p.startswith('lc=')), '')
+            cur = {'top': top, 'h': h * k, 'bg': bg, 'lc': lc, 'els': []}
+            secs.append(cur)
+            continue
+        txt = ''
+        if ' :: ' in rest:
+            rest, txt = rest.split(' :: ', 1)
+        parts = rest.split()
+        x, y, w, h = map(float, parts[0].split(','))
+        y -= cur['top']
+        x, y, w, h = x * k, y * k, w * k, h * k
+        args = parts[1:]
+        fx = ' '.join(a[3:] for a in args if a.startswith('fx='))
+        args = [a for a in args if not a.startswith('fx=')]
+        if kind == 'T':
+            st, color = args[0], args[1]
+            align = args[2] if len(args) > 2 else 'left'
+            fam, fs, lh, ls = STY[st]
+            if figma:
+                fs, lh, ls = fs * k, lh * k, ls * k
+            e = box(x, y, w, h, f't f {fam} {fx or "fade"}',
+                    f'--fs:{fmt(fs)};--lh:{fmt(lh)};--ls:{fmt(ls)};color:{color};text-align:{align}',
+                    text_html(txt))
+        elif kind == 'I':
+            fit = ' fit-contain' if 'contain' in args else ''
+            e = box(x, y, w, h, (fx or 'fade') + fit, inner=media_img(args[0], txt))
+        elif kind == 'V':
+            poster = next((a for a in args[1:] if a.startswith('W:')), None)
+            e = box(x, y, w, h, fx or 'fade', inner=media_vid(args[0], poster))
+        elif kind == 'L':
+            c = args[0] if args else (cur['lc'] or '#000')
+            e = box(x, y, w, h, 'vl' if w <= 2 else 'hl', f'--lc:{c};height:{"auto" if w > 2 else ""}')
+        elif kind == 'P':
+            e = placeholder(x, y, w, h, args[0], fx or 'fade')
+        elif kind == 'A':
+            href = args[0]
+            e = (f'<a class="a btn fade" href="{href}" target="_blank" rel="noopener" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};'
+                 f'display:grid;place-items:center;border:1px solid currentColor;border-radius:99px;color:#f3f3f3;font-size:calc(16*var(--u))">{esc(txt)}</a>')
+        elif kind == 'CAR':
+            # CAR x,y,w,h gap=G cells=w1,w2,.. names=n1,n2,..
+            kv = dict(a.split('=', 1) for a in args)
+            gap = float(kv.get('gap', 0)) * k
+            ws = [float(v) * k for v in kv['cells'].split(',')]
+            names = kv['names'].split(',')
+            ch = float(kv.get('ch', h / k)) * k
+            cells = ''.join(
+                f'<div class="cell" style="width:calc({fmt(cw)}*var(--u))">{placeholder(0,0,cw,ch,n).replace("class=\"a ", "class=\"a cellin ")}</div>'
+                for cw, n in zip(ws, names))
+            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(ws))) if kv.get('dots', '1') == '1' else ''
+            e = (f'<div class="a car fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};--gap:{fmt(gap)};--ch:{fmt(ch)}" aria-roledescription="carousel">'
+                 f'<div class="track">{cells}</div>{nav_html()}'
+                 f'{f"<div class=dots>{dots}</div>" if dots else ""}</div>')
+        elif kind == 'TCAR':
+            slides = [s.split('::') for s in txt.split(' || ')]
+            fam, fs, lh, ls = STY['fl']
+            sl = ''.join(
+                f'<div class="slide{" on" if i == 0 else ""}"><p class="f M" style="--fs:{fmt(18*k)};--lh:{fmt(23.4*k)};--ls:{fmt(-.18*k)};color:#2f2f2f">{esc(t.strip())}</p>'
+                f'<p class="f R" style="--fs:{fmt(18*k)};--lh:{fmt(23.4*k)};--ls:{fmt(-.18*k)};color:#2f2f2f;margin-top:calc({fmt(12*k)}*var(--u))">{esc(b.strip())}</p></div>'
+                for i, (t, b) in enumerate(slides))
+            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(slides)))
+            e = (f'<div class="a t tcar fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)}">{sl}'
+                 f'{nav_html()}<div class="dots">{dots}</div></div>')
+        else:
+            raise ValueError(line)
+        cur['els'].append((y, x, e))
+    return secs
+
+def nav_html():
+    arr_l = '<svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor"><path d="M14 4H1M4 1L1 4l3 3"/></svg>'
+    arr_r = '<svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor"><path d="M0 4h13M10 1l3 3-3 3"/></svg>'
+    return (f'<div class="nav"><button type="button" data-prev aria-label="Previous">{arr_l}Previous</button>'
+            f'<button type="button" data-next aria-label="Next">Next{arr_r}</button></div>')
+
+def render_sections(secs):
+    out = []
+    for s in secs:
+        els = ''.join(e for _, _, e in sorted(s['els'], key=lambda t: (round(t[0] / 8), t[1])))
+        out.append(f'<section class="cv" style="--h:{fmt(s["h"])};background:{s["bg"]}">{els}</section>')
+    return '\n'.join(out)
+
+# ---------------- shared parts ----------------
+
+def header(active, root):
+    items = [('Work', f'{root}work.html'), ('About', f'{root}about.html'), ('Contact', f'{root}about.html#contact'),
+             ('Linkedin', 'https://www.linkedin.com/in/seokhyun-yoon-873a29232/')]
+    menu = ''.join(
+        f'<a href="{h}"{" class=on" if n == active else ""}{" target=_blank rel=noopener" if h.startswith("http") else ""}>{n}</a>'
+        for n, h in items)
+    phrase = 'Design is a solution to a problem, and art is a question to a problem.'
+    run = ''.join(f'<span>{phrase}<i aria-hidden="true"></i></span>' for _ in range(4))
+    return f'''<header class="hdr">
+<a class="logo" href="{root}index.html" aria-label="Home">{media_img("W:312506_602515b2c614433482e1e9016698f92d~mv2.png", "ky( )n", False)}</a>
+<nav class="menu" aria-label="Main">{menu}</nav>
+<div class="ticker" aria-label="{phrase}"><div class="run">{run}</div></div>
+<div class="player" data-src="https://music.wixstatic.com/mp3/312506_1bdb24e55c25427da6280a6360641aa7.mp3"><button type="button" aria-label="Play music"></button><div class="bar"><b></b></div><div class="cov" style="background-image:url({img_url("W:312506_8aa161d42ee24b05b16e4e9330b5a6dc~mv2.jpeg", 200)})"></div></div>
+</header>'''
+
+def site_footer(root, faces):
+    fimg = ''.join(f'<img src="{img_url(f, 400)}" alt="" style="left:calc({x}*var(--u));transition-delay:{i*40}ms">'
+                   for i, (f, x) in enumerate(zip(faces, [149, 301, 440, 553, 666, 801, 949])))
+    return f'''<footer class="gft">
+<div class="cols3"><i style="left:calc(420*var(--u))"></i><i style="left:calc(841*var(--u))"></i></div>
+<div class="faces" aria-hidden="true">{fimg}</div>
+<a class="hi" href="{root}about.html#contact">Say Hi</a>
+<nav class="links" aria-label="Footer"><a href="{root}work.html">Work</a><a href="{root}about.html">About</a><a href="{root}about.html#contact">Contact</a><a href="https://www.linkedin.com/in/seokhyun-yoon-873a29232/" target="_blank" rel="noopener">Linkedin</a></nav>
+<div class="copy">© 2024 by SEOKHYUN YOON.</div>
+</footer>'''
+
+def doc(title, body, root, page_bg='#fff', desc=''):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc or 'Seokhyun Yoon — London-based graphic designer: branding, UX/UI and motion.')}">
+<link rel="icon" href="{img_url('W:312506_602515b2c614433482e1e9016698f92d~mv2.png', 64)}">
+<link rel="stylesheet" href="{root}css/style.css">
+<style>body{{--page-bg:{page_bg}}}</style>
+</head>
+<body>
+<div class="site">
+{body}
+</div>
+<script src="{root}js/main.js" defer></script>
+</body>
+</html>
+'''
+
+# ---------------- project pages ----------------
+
+def detail_cols(cols):
+    def col(items):
+        return '<div>' + ''.join(f'<div><p class="lab">{esc(l)}</p><p class="val">{esc(v)}</p></div>' for l, v in items) + '</div>'
+    return f'<div class="cols">{col(cols[0])}{col(cols[1])}</div>'
+
+def project(slug, P, root='../'):
+    dark = P.get('dark', False)
+    pt_bg = '#2f2f2f' if dark else '#f7f7f7'
+    pt_ink = '#f7f7f7' if dark else '#2f2f2f'
+    hero = P['hero']
+    hm = ''
+    if 'img' in hero:
+        hm = media_img(hero['img'], P['name'], False)
+    elif 'ph' in hero:
+        p = os.path.join(ROOT, 'assets', hero['ph'])
+        hm = f'<img src="{root}assets/{hero["ph"]}" alt="">' if os.path.exists(p) else ''
+    elif 'vid' in hero:
+        x, y, w, h = hero['box']
+        hm = box(x, y, w, h, '', inner=media_vid(hero['vid'], hero.get('poster')))
+    t1, t2 = P['title']
+    body = f'''{header('', root)}
+<main>
+<section class="hero" style="background:{hero['bg']}">{hm}</section>
+<section class="pt" style="--pt-bg:{pt_bg};--pt-ink:{pt_ink}"><div class="grid">
+{detail_cols(P['details'])}
+<div class="right"><h1 class="ttl"><span class="k">{esc(t1)}</span>\n<span class="g">{esc(t2)}</span></h1><p class="body13">{esc(P['intro'])}</p></div>
+</div></section>
+{render_sections(parse_sections(P['body'], P.get('figma', False)))}
+<section class="fs" style="--pt-bg:{pt_bg};--pt-ink:{pt_ink}"><h2 class="ttl"><span class="k">{esc(t1)}</span>\n<span class="g">{esc(P['tagline'])}</span></h2>{detail_cols(P['details'])}</section>
+</main>
+<footer class="np"><span class="lbl">Next Project</span>
+<a class="nx" href="{P['next'][0]}.html"><b>{esc(P['next'][1])}</b><span>{esc(P['next'][2])}</span></a>
+<div class="foot"><span>Designed by Seokhyun Yoon ©2026 All Rights Reserved</span><a href="{root}assets/resume.pdf">Resume PDF ↓</a><a href="{root}assets/portfolio.pdf">Portfolio PDF ↓</a></div>
+</footer>'''
+    body = body.replace('{ROOT}', root)
+    return doc(f'{P["name"]} — Seokhyun Yoon', body, root, P.get('page_bg', pt_bg), P['intro'][:150])
+
+# ---------------- home / work / about ----------------
+
+ARROW = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h28M21 1l7 7-7 7"/></svg>'
+
+def list_rows(items, rh, pic, tx, yx, arrow_y, root):
+    rows = []
+    for i, it in enumerate(items, 1):
+        P = PAGES[it['slug']]
+        media = ''
+        if it.get('vid'):
+            media = media_vid(it['vid'], it.get('img'))
+        elif it.get('img'):
+            media = media_img(it['img'], P['name'])
+        px, py, pw, ph = pic
+        rows.append(f'''<a class="row" href="{root}projects/{it['slug']}.html" style="--rh:{rh};--tx:{tx};--yx:{yx};--px:{px};--py:{py};--pw:{pw};--ph:{ph}">
+<span class="num cap">[ {i:02d} ]</span><span class="nm">{esc(it.get('label', P['name']))}</span>
+<span class="arr" style="top:calc({arrow_y}*var(--u))" aria-hidden="true">{ARROW}</span>
+<span class="pic"{"" if media else ' style="background:#8a8a8a"'}>{media}</span>
+<span class="ty cap">[ Type ]<span class="sub">{esc(it['type'])}</span></span>
+<span class="yr cap">[ Year ]<span class="sub">{esc(it['year'])}</span></span>
+</a>''')
+    return '\n'.join(rows)
+
+def home():
+    root = ''
+    body = f'''{header('', root)}
+<main>
+<section class="cv" style="--h:798;background:#fff;border-bottom:.6px solid #000">
+{box(0, 216, 1262, 252, '', inner=media_vid('V:312506_5c826d49abf04eb28d26c940d5406e97', 'W:312506_5c826d49abf04eb28d26c940d5406e97f000.jpg'))}
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ky( )n — Seokhyun Yoon, brand designer and 2D motion artist based in London</h1>
+{box(571, 665, 118, 109, 'fade fit-contain', inner=media_img('W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png', 'Illustrated self-portrait'))}
+</section>
+<section class="list" style="position:relative">
+<div class="cols3"><i style="left:calc(420*var(--u))"></i><i style="left:calc(841*var(--u))"></i></div>
+{list_rows(HOME, 560, (421, 0, 420, 560), 853, 1085, 98, root)}
+</section>
+</main>
+{site_footer(root, FACES)}'''
+    return doc('Seokhyun Yoon — Brand Designer & 2D Motion Artist', body, root)
+
+def work():
+    root = ''
+    body = f'''{header('Work', root)}
+<main>
+<section class="cv" style="--h:299;border-bottom:.6px solid #000">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Work')}</section>
+<section class="list" style="position:relative">
+{list_rows(WORK, 202.7, (564, 13, 133, 177), 840, 1073, 128, root)}
+</section>
+</main>
+{site_footer(root, FACES)}'''
+    return doc('Work — Seokhyun Yoon', body, root)
+
+def about():
+    root = ''
+    A = ABOUT
+    contacts = ''.join(f'''<div style="position:relative;height:calc(85*var(--u));border-top:.6px solid #000;text-align:center;padding-top:calc(10*var(--u))">
+<p class="cap">[ {esc(l)} ]</p><p style="font-size:calc(25*var(--u));line-height:calc(32.5*var(--u));letter-spacing:calc(-1.25*var(--u))">{v}</p></div>'''
+                       for l, v in A['contacts'])
+    body = f'''{header('About', root)}
+<main>
+<section class="cv" style="--h:299;border-bottom:.6px solid #000">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Behind the Work')}</section>
+<section class="cv" style="--h:130;border-bottom:.6px solid #000">{box(158, 2, 946, 126, 't f R fade', '--fs:35;--lh:42;--ls:-1.75;text-align:center', A['tags'])}</section>
+<section class="cv" style="--h:1243">
+{box(72, 0, 1, 1243, 'vl')}{box(1190, 0, 1, 1243, 'vl')}
+{box(481, 0, 299, 398, 'grow', inner=media_img(A['photo'], 'Seokhyun Yoon'))}
+{box(458, 617, 346, 563, 't f R fade', '--fs:16;--lh:25.6;--ls:-.8;text-align:center', A['bio'])}
+</section>
+<section id="contact" style="border-top:.6px solid #000;padding-bottom:calc(30*var(--u))">
+<h2 class="f M fade" style="--fs:130;--lh:117;--ls:-9.1;text-align:center;margin:calc(25*var(--u)) 0 calc(18*var(--u));font-weight:400">Contact</h2>
+{contacts}
+</section>
+</main>
+{site_footer(root, A['faces'])}'''
+    return doc('About — Seokhyun Yoon', body, root)
+
+def main():
+    os.makedirs(os.path.join(ROOT, 'projects'), exist_ok=True)
+    out = {'index.html': home(), 'work.html': work(), 'about.html': about()}
+    for slug in ORDER:
+        out[f'projects/{slug}.html'] = project(slug, PAGES[slug])
+    for path, s in out.items():
+        s = s.replace('{ROOT}', '' if '/' not in path else '../')
+        with open(os.path.join(ROOT, path), 'w') as f:
+            f.write(s)
+    print('built', len(out), 'pages')
+
+if __name__ == '__main__':
+    main()
