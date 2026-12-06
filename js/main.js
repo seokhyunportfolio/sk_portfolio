@@ -61,6 +61,14 @@
         const top = el.getBoundingClientRect().top + o; // position without the offset
         const n = Math.min(el.offsetHeight * 0.85, Math.max(0, (top - H * 0.41) * 0.32));
         if (Math.abs(n - o) > 0.2) { el._o = n; el.style.transform = n ? `translateY(${(-n).toFixed(1)}px)` : ''; }
+        // image "winks" open only once the row has almost slid out from under the one above
+        const pic = el.querySelector('.pic');
+        if (pic) {
+          const t = Math.min(1, Math.max(0, 1 - n / (el.offsetHeight * 0.32)));
+          const e = t * t * (3 - 2 * t); // ease in-out
+          pic.style.setProperty('--sy', e.toFixed(3));
+          pic.style.setProperty('--sx', (0.55 + 0.45 * e).toFixed(3));
+        }
       }
     }
     for (const el of cols) {
