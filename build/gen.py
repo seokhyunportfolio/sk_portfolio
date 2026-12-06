@@ -23,6 +23,8 @@ def esc(s):
     return html.escape(s, quote=True)
 
 def img_url(ref, w=1600):
+    if ref.startswith('assets/'):
+        return '{ROOT}' + ref
     if ref.startswith('W:'):
         f = ref[2:]
         if f.endswith('.gif'):
@@ -32,6 +34,8 @@ def img_url(ref, w=1600):
     return ref
 
 def vid_url(ref):
+    if ref.startswith('assets/'):
+        return '{ROOT}' + ref
     v = ref[2:]
     return W_VID + (v if '/' in v else v + '/720p/mp4/file.mp4')
 
@@ -106,7 +110,7 @@ def parse_sections(spec, figma=False):
             fit = ' fit-contain' if 'contain' in args else ''
             e = box(x, y, w, h, (fx or 'fade') + fit, inner=media_img(args[0], txt))
         elif kind == 'V':
-            poster = next((a for a in args[1:] if a.startswith('W:')), None)
+            poster = next((a for a in args[1:] if a.startswith(('W:', 'assets/'))), None)
             e = box(x, y, w, h, fx or 'fade', inner=media_vid(args[0], poster))
         elif kind == 'L':
             c = args[0] if args else (cur['lc'] or '#000')

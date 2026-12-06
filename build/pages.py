@@ -38,7 +38,7 @@ PAGES['noat'] = dict(
     body=r'''
 S 2627 #f7f7f7
 P 32,80,840,666 noat/01-hand-pack.jpg
-P 1072,80,624,1050 noat/02-pack.jpg
+V 1072,80,624,1050 assets/noat/02-pack.mp4 assets/noat/02-pack-poster.jpg
 P 32,1290,838,1257 noat/03-billboard.jpg
 P 1021,1290,675,800 noat/04-social-post.jpg
 S 1260 #f7f7f7
