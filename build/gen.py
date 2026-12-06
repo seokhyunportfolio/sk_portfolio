@@ -184,7 +184,7 @@ def site_footer(root, faces):
 <div class="faces" aria-hidden="true">{fimg}</div>
 <a class="hi" href="{root}about.html#contact">Say Hi</a>
 <nav class="links" aria-label="Footer"><a href="{root}work.html">Work</a><a href="{root}about.html">About</a><a href="{root}about.html#contact">Contact</a><a href="https://www.linkedin.com/in/seokhyun-yoon-873a29232/" target="_blank" rel="noopener">Linkedin</a></nav>
-<div class="copy">© 2024 by SEOKHYUN YOON.</div>
+<div class="copy">© 2026 by SEOKHYUN YOON.</div>
 </footer>'''
 
 import hashlib

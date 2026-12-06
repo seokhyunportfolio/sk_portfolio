@@ -51,6 +51,7 @@
       // 1 = small at the bottom of the cell (row just entering), 0 = fills the cell
       const p = Math.min(1, Math.max(0, (r.top - H * 0.12) / (H * 0.8)));
       el.style.setProperty('--r', (p * p).toFixed(3));
+      el.parentElement.style.setProperty('--t', (p * H * 0.22).toFixed(1));
     }
     for (const el of cols) {
       const r = el.getBoundingClientRect();
@@ -77,15 +78,33 @@
     hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(step); });
   }
 
-  // footer "Say Hi" faces
+  // footer: faces appear when the footer is in view and trail the cursor
   const ft = document.querySelector('.gft');
   if (ft) {
-    const hi = ft.querySelector('.hi');
-    const on = v => ft.classList.toggle('on', v);
-    hi.addEventListener('mouseenter', () => on(true));
-    hi.addEventListener('mouseleave', () => on(false));
-    hi.addEventListener('focus', () => on(true));
-    hi.addEventListener('blur', () => on(false));
+    const imgs = [...ft.querySelectorAll('.faces img')];
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ft.classList.add('seen'); }), { threshold: .25 }).observe(ft);
+    if (!rm && matchMedia('(pointer:fine)').matches) {
+      const st = imgs.map((_, i) => ({ x: 0, y: 0, k: 0.05 + 0.025 * Math.abs(i - 3) }));
+      let tx = 0, ty = 0, raf = 0;
+      const step = () => {
+        let moving = false;
+        imgs.forEach((im, i) => {
+          const s = st[i];
+          s.x += (tx - s.x) * s.k; s.y += (ty - s.y) * s.k;
+          im.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
+          if (Math.abs(tx - s.x) + Math.abs(ty - s.y) > 0.3) moving = true;
+        });
+        raf = moving ? requestAnimationFrame(step) : 0;
+      };
+      const row = ft.querySelector('.faces');
+      ft.addEventListener('mousemove', e => {
+        const r = row.getBoundingClientRect();
+        tx = (e.clientX - (r.left + r.width / 2)) * 0.6;
+        ty = Math.max(-r.top + ft.getBoundingClientRect().top, Math.min(ft.getBoundingClientRect().bottom - r.bottom - 60, e.clientY - (r.top + r.height / 2)));
+        if (!raf) raf = requestAnimationFrame(step);
+      });
+      ft.addEventListener('mouseleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+    }
   }
 
   // image carousels
