@@ -66,12 +66,14 @@
   // home: the face illustration follows the cursor
   const face = document.querySelector('.face');
   if (face && !rm && matchMedia('(pointer:fine)').matches) {
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0;
+    const K = 0.006, D = 0.86; // spring: accelerates gently, then glides to a stop (ease in and out)
     const home = () => { const r = face.getBoundingClientRect(); return { cx: r.left + r.width / 2 - x, cy: r.top + r.height / 2 - y }; };
     const step = () => {
-      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+      vx = (vx + (tx - x) * K) * D; vy = (vy + (ty - y) * K) * D;
+      x += vx; y += vy;
       face.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) > 0.2 ? requestAnimationFrame(step) : 0;
     };
     const hero = face.closest('section');
     hero.addEventListener('mousemove', e => { const h = home(); tx = e.clientX - h.cx; ty = e.clientY - h.cy; if (!raf) raf = requestAnimationFrame(step); });
@@ -84,15 +86,16 @@
     const imgs = [...ft.querySelectorAll('.faces img')];
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ft.classList.add('seen'); }), { threshold: .25 }).observe(ft);
     if (!rm && matchMedia('(pointer:fine)').matches) {
-      const st = imgs.map((_, i) => ({ x: 0, y: 0, k: 0.05 + 0.025 * Math.abs(i - 3) }));
+      const st = imgs.map((_, i) => ({ x: 0, y: 0, vx: 0, vy: 0, k: 0.004 + 0.0012 * (3 - Math.abs(i - 3)) }));
       let tx = 0, ty = 0, raf = 0;
       const step = () => {
         let moving = false;
         imgs.forEach((im, i) => {
           const s = st[i];
-          s.x += (tx - s.x) * s.k; s.y += (ty - s.y) * s.k;
+          s.vx = (s.vx + (tx - s.x) * s.k) * 0.86; s.vy = (s.vy + (ty - s.y) * s.k) * 0.86;
+          s.x += s.vx; s.y += s.vy;
           im.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
-          if (Math.abs(tx - s.x) + Math.abs(ty - s.y) > 0.3) moving = true;
+          if (Math.abs(tx - s.x) + Math.abs(ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) > 0.2) moving = true;
         });
         raf = moving ? requestAnimationFrame(step) : 0;
       };
