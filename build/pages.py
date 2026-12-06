@@ -137,10 +137,6 @@ PAGES['imone-korean-bbq'] = dict(
     tagline='Blend in to stand out.',
     next=('rok-army-summer', 'ROK Army & Summer', 'Illustration'),
     body=r'''
-S 1235,1024 #000 lc=#bf1721
-L 379,1235,1,1024
-L 892,1235,1,1024
-I 379,1686,513,573 W:312506_02ca66decd37448e84a7621c2a2d2787~mv2.jpg fx=col
 S 2259,730 #000
 V 20,2309,1222,630 V:312506_4b582ea88121458a890f03be33f613f7 W:312506_4b582ea88121458a890f03be33f613f7f000.jpg fx=grow
 L 0,2259,1262,1 #bf1721
@@ -257,10 +253,6 @@ PAGES['rood-collective'] = dict(
     tagline='Lorem ipsum dolor sit amet.',
     next=('itv-competition', 'ITV Competition', 'Animation'),
     body=r'''
-S 1176,1044 #000 lc=#9257a7
-L 379,1176,1,1044
-L 892,1176,1,1044
-I 379,1647,513,573 W:312506_135993e78abb420585fbceda0076e8b9~mv2.jpg fx=col
 S 2220,1345 #000
 L 0,2220,1262,1 #9257a7
 I 50,2270,1161,627 W:312506_bf620d88a61745068988742b67835a88~mv2.jpg fx=grow
@@ -305,10 +297,6 @@ PAGES['rok-army-summer'] = dict(
     tagline='Lorem ipsum dolor sit amet.',
     next=('samsung-gamer-training', 'Samsung Gamer Training', 'Identity\n2D Motion'),
     body=r'''
-S 1176,1024 #1b3a10 lc=#3ba584
-L 379,1176,1,1024
-L 892,1176,1,1024
-I 379,1627,513,573 W:312506_27c33e63bf264892bbffbac650a956b2~mv2.jpg fx=col
 S 2200,774 #1b3a10
 L 0,2200,1262,1 #3ba584
 I 20,2251,1222,698 W:312506_41583dbaea5a408ca3b542c936c08766~mv2.jpg fx=grow
@@ -340,10 +328,6 @@ PAGES['itv-competition'] = dict(
     tagline='Lorem ipsum dolor sit amet.',
     next=('g12-studios', 'G12 Studios', 'Identity\nUI.UX'),
     body=r'''
-S 1176,1044 #fff lc=#009fe3
-L 379,1176,1,1044
-L 892,1176,1,1044
-V 380,1647,512,573 V:312506_cf3102381e7c4eee9fb3c6ccedd186c5 W:312506_cf3102381e7c4eee9fb3c6ccedd186c5f000.jpg fx=col
 S 2220,2777 #fff
 L 0,2220,1262,1 #009fe3
 V 20,2271,1222,600 V:312506_d7f0950483474cf6ad777f95084e4eef W:312506_d7f0950483474cf6ad777f95084e4eeff000.jpg fx=grow
@@ -404,10 +388,6 @@ PAGES['posters'] = dict(
     tagline='Lorem ipsum dolor sit amet.',
     next=('noat', 'NOAT', NOAT5),
     body=r'''
-S 1142,1024 #f0f0f0 lc=#2b8a5c
-L 379,1142,1,1024
-L 892,1142,1,1024
-I 379,1593,513,573 W:312506_3d17ea7b9df7403c897bf6b7fae3a6e8~mv2.jpg fx=col
 S 2166,798 #f0f0f0
 L 0,2166,1262,1 #2b8a5c
 I 129,2291,445,630 W:312506_f18bab13a4af472e9cc343b5f6b59aef~mv2.jpg
