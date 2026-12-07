@@ -16,7 +16,7 @@ STY = {  # name: (family class, size, line-height, letter-spacing)
     'big130': ('M', 130, 117, -9.1), 'cap35': ('R', 35, 42, -1.75), 'lbl15': ('L', 15, 21, -.75),
     'lbl15n': ('L', 15, 21, 0), 'army15': ('M', 15, 24, -.75),
     # Figma styles, in Figma px (scaled on figma pages)
-    'fl': ('M', 18, 23.4, -.18), 'fb': ('R', 18, 23.4, -.18),
+    'fl': ('M', 16, 20.8, -.16), 'fb': ('R', 16, 20.8, -.16),
 }
 
 def esc(s):
@@ -141,8 +141,8 @@ def parse_sections(spec, figma=False):
             slides = [s.split('::') for s in txt.split(' || ')]
             fam, fs, lh, ls = STY['fl']
             sl = ''.join(
-                f'<div class="slide{" on" if i == 0 else ""}"><p class="f M" style="--fs:{fmt(18*k)};--lh:{fmt(23.4*k)};--ls:{fmt(-.18*k)};color:#2f2f2f">{esc(t.strip())}</p>'
-                f'<p class="f R" style="--fs:{fmt(18*k)};--lh:{fmt(23.4*k)};--ls:{fmt(-.18*k)};color:#2f2f2f;margin-top:calc({fmt(12*k)}*var(--u))">{esc(b.strip())}</p></div>'
+                f'<div class="slide{" on" if i == 0 else ""}"><p class="f M" style="--fs:{fmt(16*k)};--lh:{fmt(20.8*k)};--ls:{fmt(-.16*k)};color:#2f2f2f">{esc(t.strip())}</p>'
+                f'<p class="f R" style="--fs:{fmt(16*k)};--lh:{fmt(20.8*k)};--ls:{fmt(-.16*k)};color:#2f2f2f;margin-top:calc({fmt(12*k)}*var(--u))">{esc(b.strip())}</p></div>'
                 for i, (t, b) in enumerate(slides))
             dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(slides)))
             e = (f'<div class="a t tcar fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)}">{sl}'
