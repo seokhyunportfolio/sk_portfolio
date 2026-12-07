@@ -43,10 +43,10 @@ P 32,1290,838,1257 noat/03-billboard.jpg
 V 1021,1290,675,800 assets/noat/04-social.mp4 assets/noat/04-social-poster.jpg
 S 1260 #f7f7f7
 P 370.8,80,986.3,1100 noat/05-laptop.jpg
-S 1385 #f7f7f7
+S 1177 #f7f7f7
 T 32,80,168,23 fl #2f2f2f :: Photography
 T 250,80,840,92 fb #2f2f2f :: I contributed to the creative direction and on-set photography, shaping compositions and atmosphere around the principle of Blend in to stand out. Rather than placing the pouch centre stage, the imagery positioned it subtly within everyday environments, featuring real people in authentic settings. All photography adhered to advertising compliance, avoiding any depiction of people using the pouch orally.
-CAR 32,222,1664,1083 gap=42 ch=1000 cells=750,750,750,900,750,750,1416 names=noat/photo-1.jpg,noat/photo-2.jpg,noat/photo-3.jpg,noat/photo-4.jpg,noat/photo-5.jpg,noat/photo-6.jpg,noat/photo-7.jpg
+CAR 32,214,1664,883 gap=33.6 ch=800 cells=600,600,600,720,600,600,1132.8 names=noat/photo-1.jpg,noat/photo-2.jpg,noat/photo-3.jpg,noat/photo-4.jpg,noat/photo-5.jpg,noat/photo-6.jpg,noat/photo-7.jpg
 S 1355 #f7f7f7
 T 32,80,168,23 fl #2f2f2f :: Verbal Identity
 T 250,80,805,115 fb #2f2f2f :: NOAT is quiet, transparent, clear and neutral. It doesn't push; it presents. Strict nicotine advertising regulations meant all messaging had to target adults and avoid health claims. Working with the marketing team, I tailored messaging to each market: product benefits in Sweden, and flavour, heritage and experience in the US and UK, where the format was less familiar. I also adapted graphic placements to reach the right audience, recognising that buyers and end users weren't always the same.
@@ -139,7 +139,6 @@ PAGES['imone-korean-bbq'] = dict(
     body=r'''
 S 2259,730 #2f2f2f
 V 20,2309,1222,630 V:312506_4b582ea88121458a890f03be33f613f7 W:312506_4b582ea88121458a890f03be33f613f7f000.jpg fx=grow
-L 0,2259,1262,1 #bf1721
 S 2989,507 #2f2f2f
 I 74,3024,1124,444 W:312506_063c50b463a64695a439c05583b819db~mv2.png contain
 T 861,3399,112,21 lbl15n #bf1721 center :: Final Logos
@@ -151,7 +150,6 @@ T 452,4243,359,21 lbl15 #bf1721 center :: GRAPHIC MOTIVE
 T 391,4281,481,77 cap16 #bf1721 center :: The stamp above the logo is a key element of the brand's Korean identity, designed for expansion and commercial use. It features a pictorial representation of a traditional Korean roof and a rice bowl.
 I 222,4511,348,353 W:312506_f38f61acdc8c40879f4b4f214c8770f5~mv2.jpeg
 I 687,4512,353,353 W:312506_56eb9674a5d341879078820b75480ed1~mv2.jpg
-L 0,4968,1262,1 #bf1721
 S 4969,524 #2f2f2f
 I 20,4995,599,499 W:312506_6cce4b8b8b134df6a63a814356ad8237~mv2.jpg
 I 643,4995,599,499 W:312506_749a4146fc1c40aa934166307459dcef~mv2.jpg
@@ -176,7 +174,6 @@ I 94,10613,646,430 W:312506_0e01bbed51b040b09d8b85bd7823025d~mv2.png contain
 I 522,10613,646,430 W:312506_6393a37822124c598b77dcbb22d40a64~mv2.png contain
 I 94,10871,646,430 W:312506_6393a37822124c598b77dcbb22d40a64~mv2.png contain
 I 522,10871,646,430 W:312506_0e01bbed51b040b09d8b85bd7823025d~mv2.png contain
-L 0,11328,1262,1 #2b8a5c
 ''')
 
 PAGES['samsung-gamer-training'] = dict(
@@ -205,7 +202,6 @@ I 641,3295,597,868 W:312506_9aabbf5785354a739e1eb497cced78e1~mv2.jpg
 S 4178,698 #2f2f2f
 I 19,4178,1220,611 W:312506_c6d5f9be99d64a77b0f1dce6ee68a9bd~mv2.jpg fx=grow
 S 4877,494 #2f2f2f
-L 0,4877,1262,1 #c81bff
 I 50,4905,213,209 W:312506_39a62715832c4b4b95f0352ff8e534a8~mv2.png contain
 I 278,4905,219,216 W:312506_22b89b65a4f94d0b85ab16a8659a2ae0~mv2.png contain
 I 518,4905,219,216 W:312506_d080b76d17c94dd38ffddea904a4b820~mv2.png contain
@@ -217,7 +213,6 @@ T 548,5137,159,21 lbl15n #c81bff center :: Level 3
 T 780,5137,159,21 lbl15n #c81bff center :: Level 4
 T 1019,5137,159,21 lbl15n #c81bff center :: Level 5
 S 5371,143 #2f2f2f
-L 0,5371,1262,1 #c81bff
 T 448,5398,359,21 lbl15 #c81bff center :: Level Up!
 T 409,5434,444,51 cap16 #c81bff center :: Level up system is a distinctive part of the brand and each symbol of level encourage gamer's challenge.
 S 5514,436 #2f2f2f
@@ -245,6 +240,7 @@ I 873,10306,356,238 W:312506_cdeec344c80f4dbe8d5b72b904080fec~mv2.png contain
 ''')
 
 PAGES['rood-collective'] = dict(
+    dark=True,
     name='Rood Collective', page_bg='#2f2f2f',
     hero={'bg': '#2f2f2f'},
     details=std('2D Motion\nEditorial\nEvent Managing', '2022 - 2024'),
@@ -254,7 +250,6 @@ PAGES['rood-collective'] = dict(
     next=('itv-competition', 'ITV Competition', 'Animation'),
     body=r'''
 S 2220,1345 #2f2f2f
-L 0,2220,1262,1 #9257a7
 I 50,2270,1161,627 W:312506_bf620d88a61745068988742b67835a88~mv2.jpg fx=grow
 T 802,2875,377,19 cap12 #fff right :: #ROOD TAKEOVER. FARNHAM. 31 . 3. 2023
 V 50,2909,575,643 V:312506_8593f381d24c43508998b67f0e296694 W:312506_8593f381d24c43508998b67f0e296694f000.jpg
@@ -285,7 +280,6 @@ I 260,9013,730,508 W:312506_8c53e342012c41ef8b57a6989de28e5d~mv2.png contain
 I 62,9578,425,273 W:312506_5cdcff58b13f4c7fa9baeb3982c12f6f~mv2.png contain
 I 419,9578,425,273 W:312506_6680f0000af7469ca1dd2041e3868a6c~mv2.png contain
 I 776,9578,425,273 W:312506_874ac2efafc54ba181d4805bf896f25c~mv2.png contain
-L 0,9965,1262,1 #2b8a5c
 ''')
 
 PAGES['rok-army-summer'] = dict(
@@ -298,7 +292,6 @@ PAGES['rok-army-summer'] = dict(
     next=('samsung-gamer-training', 'Samsung Gamer Training', 'Identity\n2D Motion'),
     body=r'''
 S 2200,774 #1b3a10
-L 0,2200,1262,1 #3ba584
 I 20,2251,1222,698 W:312506_41583dbaea5a408ca3b542c936c08766~mv2.jpg fx=grow
 S 2974,760 #1b3a10
 I 20,2974,1222,735 W:312506_452f42656b5a4083be38132eb2d551c0~mv2.jpg
@@ -329,7 +322,6 @@ PAGES['itv-competition'] = dict(
     next=('g12-studios', 'G12 Studios', 'Identity\nUI.UX'),
     body=r'''
 S 2220,2777 #fff
-L 0,2220,1262,1 #009fe3
 V 20,2271,1222,600 V:312506_d7f0950483474cf6ad777f95084e4eef W:312506_d7f0950483474cf6ad777f95084e4eeff000.jpg fx=grow
 I 20,2895,599,672 W:312506_cd9e82bec4ef40dcbfb4f2810ea77b38~mv2.jpg
 V 643,2895,599,672 V:312506_d626ac22b6a44023a9617aed03b23251 W:312506_d626ac22b6a44023a9617aed03b23251f000.jpg
@@ -389,7 +381,6 @@ PAGES['posters'] = dict(
     next=('noat', 'NOAT', NOAT5),
     body=r'''
 S 2166,798 #f0f0f0
-L 0,2166,1262,1 #2b8a5c
 I 129,2291,445,630 W:312506_f18bab13a4af472e9cc343b5f6b59aef~mv2.jpg
 I 688,2297,441,624 W:312506_ed5a37b47c8043ff88dcf509379018ca~mv2.jpg
 S 2964,698 #f0f0f0
@@ -413,7 +404,6 @@ S 7054,598 #f0f0f0
 I 50,7100,347,491 W:312506_97ffef3843434c11a70c09e04ba811d9~mv2.jpg
 I 466,7100,347,491 W:312506_68c48cd77cde4d208585e98f50610163~mv2.jpg
 I 865,7100,347,491 W:312506_4da10f5af3bd4af8a45cb9e697978062~mv2.jpg
-L 0,7651,1262,1 #2b8a5c
 ''')
 
 # ---------- home list (Wix "Home" repeater, in priority order) ----------
