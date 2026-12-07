@@ -128,7 +128,7 @@ T 1310,746,386,207 fb #2f2f2f :: A white opening, alternating light and dark sec
 ''')
 
 PAGES['imone-korean-bbq'] = dict(
-    name='Imone Korean BBQ', dark=True, page_bg='#000',
+    name='Imone Korean BBQ', dark=True, page_bg='#2f2f2f',
     hero={'bg': '#242424'},
     details=[[('Role', 'Freelance Brand Designer'), ('Industry', 'F&B'), ('What I did', 'Full Brand Identity\nVideo Editing\nLogo Design\nMenu Design')],
              [('Company', LOREM), ('Timeline', 'Q1 2024'), ('Design', 'Seokhyun Yoon')]],
@@ -137,13 +137,13 @@ PAGES['imone-korean-bbq'] = dict(
     tagline='Blend in to stand out.',
     next=('rok-army-summer', 'ROK Army & Summer', 'Illustration'),
     body=r'''
-S 2259,730 #000
+S 2259,730 #2f2f2f
 V 20,2309,1222,630 V:312506_4b582ea88121458a890f03be33f613f7 W:312506_4b582ea88121458a890f03be33f613f7f000.jpg fx=grow
 L 0,2259,1262,1 #bf1721
-S 2989,507 #000
+S 2989,507 #2f2f2f
 I 74,3024,1124,444 W:312506_063c50b463a64695a439c05583b819db~mv2.png contain
 T 861,3399,112,21 lbl15n #bf1721 center :: Final Logos
-S 3496,1473 #000
+S 3496,1473 #2f2f2f
 T 452,3545,359,21 lbl15 #bf1721 center :: LOGO
 T 393,3582,475,79 cap16 #bf1721 center :: The name "이모네 (IMONE)" means "Aunt's House" in Korean.\nThe logo design blends traditional warmth with modern dining preferences striking a balance between tradition and modern simplicity.
 I 478,3841,306,277 W:312506_31bf292df06a451cb221d251fd065bb9~mv2.png contain
@@ -152,21 +152,21 @@ T 391,4281,481,77 cap16 #bf1721 center :: The stamp above the logo is a key elem
 I 222,4511,348,353 W:312506_f38f61acdc8c40879f4b4f214c8770f5~mv2.jpeg
 I 687,4512,353,353 W:312506_56eb9674a5d341879078820b75480ed1~mv2.jpg
 L 0,4968,1262,1 #bf1721
-S 4969,524 #000
+S 4969,524 #2f2f2f
 I 20,4995,599,499 W:312506_6cce4b8b8b134df6a63a814356ad8237~mv2.jpg
 I 643,4995,599,499 W:312506_749a4146fc1c40aa934166307459dcef~mv2.jpg
-S 5493,755 #000
+S 5493,755 #2f2f2f
 I 20,5513,1222,735 W:312506_c68679aa64e84bc3a69dac8ab993f552~mv2.jpg fx=grow
-S 6248,818 #000
+S 6248,818 #2f2f2f
 I 20,6268,599,798 W:312506_a76e0caa333349e685ee1f30c367abeb~mv2.jpg
 I 643,6268,599,798 W:312506_90ed5de4c7484ea693a647741d49d6de~mv2.jpg
-S 7066,2012 #000
+S 7066,2012 #2f2f2f
 I 20,7086,599,636 W:312506_e93c8517a8af460db4a3262e0ec0bdf1~mv2.jpg
 I 643,7086,599,636 W:312506_ae759829bf414e43885ec63b656f2adc~mv2.jpg
 I 20,7747,599,636 W:312506_ce5f97fb9c7846c5a7e965126b251616~mv2.jpg
 I 643,7747,599,636 W:312506_686861944a544395af98c05dbfadc121~mv2.jpg
 I 20,8403,1222,658 W:312506_34cf27e469d547379561782b050e6cb5~mv2.jpg fx=grow
-S 9078,2251 #000
+S 9078,2251 #2f2f2f
 I 364,9153,533,440 W:312506_0e2f21555d04441faa74222b13838963~mv2.jpg
 I 153,9677,337,371 W:312506_8e7e0fabec8449ae9ffef8ce280d1408~mv2.png contain
 I 472,9677,337,371 W:312506_b9f37badfd514e9ea391f525d61d8d77~mv2.png contain
@@ -180,8 +180,8 @@ L 0,11328,1262,1 #2b8a5c
 ''')
 
 PAGES['samsung-gamer-training'] = dict(
-    name='Samsung Gamer Training', dark=True, page_bg='#000',
-    hero={'bg': '#000', 'vid': 'V:312506_f36e869faab04256860c6b0f5b8533e4', 'poster': 'W:312506_f36e869faab04256860c6b0f5b8533e4f000.jpg', 'box': (335, 103, 592, 592)},
+    name='Samsung Gamer Training', dark=True, page_bg='#2f2f2f',
+    hero={'bg': '#2f2f2f', 'vid': 'V:312506_f36e869faab04256860c6b0f5b8533e4', 'poster': 'W:312506_f36e869faab04256860c6b0f5b8533e4f000.jpg', 'box': (335, 103, 592, 592)},
     details=std('Identity\n2D Motion', '2023'),
     title=('Samsung Gamer Training', 'Lorem ipsum dolor sit amet.'),
     intro="Samsung Gamer Training (SGT) is a brand identity project developed as part of a university live brief, creating a unique visual identity for an event showcasing Samsung’s cutting-edge gaming hardware. Positioned as a sub-brand, SGT aligns with Samsung’s sleek aesthetic while appealing specifically to Gen Z gamers and the competitive gaming community.",
@@ -195,16 +195,16 @@ V 347,1885,566,352 V:312506_f36e869faab04256860c6b0f5b8533e4 W:312506_f36e869faa
 S 2288,293 #2f2f2f
 T 584,2313,93,21 lbl15 #c81bff center :: LOGO
 T 354,2350,553,205 cap16 #c81bff center :: SGT’s logo and visual identity break away from Samsung’s traditional corporate feel, embracing a bold, tech-forward personality that resonates with gamers. The design draws inspiration from sci-fi interfaces, futuristic gaming HUDs, and Samsung’s cutting-edge gaming hardware.\n \nThe animated logo amplifies this concept further—fragmented circuit-like elements emerge, grow, and fuse together to reveal the final logotype, mirroring the gamer’s progress & journey to mastery.
-S 2580,698 #000
+S 2580,698 #2f2f2f
 I 119,2696,263,472 W:312506_6e2b374aa4c248c8a4f751421cdd491c~mv2.jpg
 V 455,2754,352,352 V:312506_1b37f896fac34d128bb30d2de6503fb3/360p/mp4/file.mp4 W:312506_1b37f896fac34d128bb30d2de6503fb3f000.jpg
 I 880,2690,263,472 W:312506_a8cdb11758304ea898799debec658ed6~mv2.jpg
-S 3279,900 #000
+S 3279,900 #2f2f2f
 I 23,3295,599,868 W:312506_93c7b229e8ca486bb7f87a2db6615eac~mv2.jpg
 I 641,3295,597,868 W:312506_9aabbf5785354a739e1eb497cced78e1~mv2.jpg
-S 4178,698 #000
+S 4178,698 #2f2f2f
 I 19,4178,1220,611 W:312506_c6d5f9be99d64a77b0f1dce6ee68a9bd~mv2.jpg fx=grow
-S 4877,494 #000
+S 4877,494 #2f2f2f
 L 0,4877,1262,1 #c81bff
 I 50,4905,213,209 W:312506_39a62715832c4b4b95f0352ff8e534a8~mv2.png contain
 I 278,4905,219,216 W:312506_22b89b65a4f94d0b85ab16a8659a2ae0~mv2.png contain
@@ -216,24 +216,24 @@ T 308,5137,159,21 lbl15n #c81bff center :: Level 2
 T 548,5137,159,21 lbl15n #c81bff center :: Level 3
 T 780,5137,159,21 lbl15n #c81bff center :: Level 4
 T 1019,5137,159,21 lbl15n #c81bff center :: Level 5
-S 5371,143 #000
+S 5371,143 #2f2f2f
 L 0,5371,1262,1 #c81bff
 T 448,5398,359,21 lbl15 #c81bff center :: Level Up!
 T 409,5434,444,51 cap16 #c81bff center :: Level up system is a distinctive part of the brand and each symbol of level encourage gamer's challenge.
-S 5514,436 #000
+S 5514,436 #2f2f2f
 V 448,5560,366,343 V:312506_5002ef01460147aaabb9c48719c40692/480p/mp4/file.mp4 W:312506_5002ef01460147aaabb9c48719c40692f000.jpg
-S 5950,774 #000
+S 5950,774 #2f2f2f
 I 374,5970,514,734 W:312506_7f6f7012c0014f38a36d1a1a76bce383~mv2.jpg
-S 6723,1111 #000
+S 6723,1111 #2f2f2f
 I 20,6745,269,331 W:312506_f172e23e9b834d27b3ef9a4741825d89~mv2.png contain
 I 258,6745,269,331 W:312506_6c8eeb62e56b4566bc4983e2847cec71~mv2.png contain
 I 496,6745,269,331 W:312506_9fb6f688a8b64a7b8f0964433a2c5c94~mv2.png contain
 I 735,6745,269,331 W:312506_8a2d4289d4424feb87a4303d15a1b100~mv2.png contain
 I 973,6745,269,331 W:312506_d05ad97fcbfa42ae91665c2cd50ca214~mv2.png contain
 I 20,7128,1222,693 W:312506_5202dc1bca3c49f8b5e6ba37e4d4526f~mv2.jpg fx=grow
-S 7835,619 #000
+S 7835,619 #2f2f2f
 I 403,7865,455,539 W:312506_1a650985e70e4f659bd379d7b3821055~mv2.jpg
-S 8454,2139 #000
+S 8454,2139 #2f2f2f
 I 20,8454,1222,682 W:312506_2b38e063242444a4bfc53c5241deffe0~mv2.jpg fx=grow
 I 58,9180,335,642 W:312506_d804e233cc5e4284aaf8191040b74478~mv2.png contain
 I 335,9291,270,405 W:312506_42028e9c235a4bcb89f6342d325a0c59~mv2.jpg
@@ -245,15 +245,15 @@ I 873,10306,356,238 W:312506_cdeec344c80f4dbe8d5b72b904080fec~mv2.png contain
 ''')
 
 PAGES['rood-collective'] = dict(
-    name='Rood Collective', page_bg='#000',
-    hero={'bg': '#000'},
+    name='Rood Collective', page_bg='#2f2f2f',
+    hero={'bg': '#2f2f2f'},
     details=std('2D Motion\nEditorial\nEvent Managing', '2022 - 2024'),
     title=('Rood Collective', 'Lorem ipsum dolor sit amet.'),
     intro="Rood Collective is a multimedia production team that exhibits and supports diverse creative media. Composed of young emerging creatives, it creates dynamic spaces for collaboration, support, and promotion. From pre-production to distribution, it provides comprehensive assistance and a safe community for artists.\n\nThe project's design features rough and experimental visual elements, reflecting the Collective's connection to the old spirit of creation, beyond commercial and digital influences.",
     tagline='Lorem ipsum dolor sit amet.',
     next=('itv-competition', 'ITV Competition', 'Animation'),
     body=r'''
-S 2220,1345 #000
+S 2220,1345 #2f2f2f
 L 0,2220,1262,1 #9257a7
 I 50,2270,1161,627 W:312506_bf620d88a61745068988742b67835a88~mv2.jpg fx=grow
 T 802,2875,377,19 cap12 #fff right :: #ROOD TAKEOVER. FARNHAM. 31 . 3. 2023
@@ -261,25 +261,25 @@ V 50,2909,575,643 V:312506_8593f381d24c43508998b67f0e296694 W:312506_8593f381d24
 V 637,2909,575,643 V:312506_3ff15aab43804b1c939ca1e53207da94 W:312506_3ff15aab43804b1c939ca1e53207da94f000.jpg
 T 76,3505,509,38 cap12 #fff left :: #SCYTHE MUSIC VIDEO PRODUCTION. 25 . 1. 2024\nRAP BY TAE SASIN
 T 669,3505,509,38 cap12 #fff right :: #ROOD X DALSTON DEN. DALSTON. 19 . 10. 2023\nLIVE PERFORMANCE BY SEN KWOK
-S 3565,1930 #000
+S 3565,1930 #2f2f2f
 I 50,3565,1161,569 W:312506_92a2f399cc2f43328aed5237f3bbaa70~mv2.jpg fx=grow
 V 211,4146,408,645 V:312506_79efa43b581f46c3a58e4b68adc86838 W:312506_79efa43b581f46c3a58e4b68adc86838f000.jpg
 V 645,4146,409,645 V:312506_f5c63c3e23b24ef0ac3dd8b1e86901a4 W:312506_f5c63c3e23b24ef0ac3dd8b1e86901a4f000.jpg
 T 545,4797,509,38 cap12 #fff right :: #ROOD TAKEOVER. ALDERSHOT. 03 . 3. 2023\nCITY WALL POSTER
 I 50,4840,575,640 W:312506_b8574aa74a0e4410bba440418be190ed~mv2.jpg
 I 637,4840,575,640 W:312506_674571e244a845279cd3c97cb7e782cb~mv2.jpg
-S 5495,648 #000
+S 5495,648 #2f2f2f
 V 215,5571,391,482 V:312506_3bb601a6b2714e8287b89b420a6e8736 W:312506_3bb601a6b2714e8287b89b420a6e8736f000.jpg
 V 659,5571,391,482 V:312506_23cbaae1c36f46f3b696e974b53dc83a W:312506_23cbaae1c36f46f3b696e974b53dc83af000.jpg
-S 6143,1224 #000
+S 6143,1224 #2f2f2f
 I 103,6195,431,472 W:312506_ad90c7482eb34734b20f8df0fd02a2fc~mv2.jpg
 I 408,6143,803,558 W:312506_7dae5790449f435d84ea31335b272f73~mv2.png contain
 I 245,6718,788,509 W:312506_c630560c59c24330a2698d3391bd3a6d~mv2.jpg
-S 7367,618 #000
+S 7367,618 #2f2f2f
 I 426,7386,409,581 W:312506_fdf9c22e8139454c936cca20b8a21ecf~mv2.jpg
-S 7986,549 #000
+S 7986,549 #2f2f2f
 I 266,8010,730,508 W:312506_bb057ed93b744b3da122c1f543659096~mv2.png contain
-S 8534,1432 #000
+S 8534,1432 #2f2f2f
 I 266,8534,730,508 W:312506_4dd44713c4fa4a3298849b66b1202db6~mv2.png contain
 I 260,9013,730,508 W:312506_8c53e342012c41ef8b57a6989de28e5d~mv2.png contain
 I 62,9578,425,273 W:312506_5cdcff58b13f4c7fa9baeb3982c12f6f~mv2.png contain
@@ -364,7 +364,7 @@ I 20,6624,1222,648 W:312506_17dcd73021834efdaa2a4765f84dff9d~mv2.png
 
 PAGES['g12-studios'] = dict(
     name='G12 Studios', dark=True, page_bg='#2f2f2f',
-    hero={'bg': '#000'},
+    hero={'bg': '#2f2f2f'},
     details=std('Identity\nUI.UX', '2025'),
     title=('G12 Studios', 'Lorem ipsum dolor sit amet.'),
     intro="G12 is a London-based production company representing emerging artists from across the globe. With a culturally rich and innovative approach, they create powerful visual storytelling and budget-friendly concepts for rising musicians and growing brands.\n\nI designed a website that captures G12’s bold visual identity and narrative-driven ethos. Focusing on clean UI, strong typography, and subtle scroll interactions, the site highlights their creative vision while offering an intuitive user experience. This project ensured G12’s mission is clearly communicated through an engaging digital presence.",

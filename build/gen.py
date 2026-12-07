@@ -115,7 +115,7 @@ def parse_sections(spec, figma=False):
             rate = next((a[5:] for a in args if a.startswith('rate=')), None)
             e = box(x, y, w, h, fx or 'fade', inner=media_vid(args[0], poster, rate))
         elif kind == 'L':
-            c = args[0] if args else (cur['lc'] or '#000')
+            c = args[0] if args else (cur['lc'] or '#2f2f2f')
             e = box(x, y, w, h, 'vl' if w <= 2 else 'hl', f'--lc:{c};height:{"auto" if w > 2 else ""}')
         elif kind == 'P':
             e = placeholder(x, y, w, h, args[0], fx or 'fade')
@@ -282,7 +282,7 @@ def home():
     root = ''
     body = f'''{header('', root)}
 <main>
-<section class="cv" style="--h:798;background:#fff;border-bottom:.6px solid #000">
+<section class="cv" style="--h:798;background:#fff;border-bottom:.6px solid #2f2f2f">
 {box(0, 216, 1262, 252, '', inner=media_vid('V:312506_5c826d49abf04eb28d26c940d5406e97', 'W:312506_5c826d49abf04eb28d26c940d5406e97f000.jpg'))}
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ky( )n — Seokhyun Yoon, brand designer and 2D motion artist based in London</h1>
 {box(571, 665, 118, 109, 'fit-contain face', inner=media_img('W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png', 'Illustrated self-portrait'))}
@@ -299,7 +299,7 @@ def work():
     root = ''
     body = f'''{header('Work', root)}
 <main>
-<section class="cv" style="--h:299;border-bottom:.6px solid #000">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Work')}</section>
+<section class="cv" style="--h:299;border-bottom:.6px solid #2f2f2f">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Work')}</section>
 <section class="list stack" style="position:relative">
 {list_rows(WORK, 202.7, (564, 13, 133, 177), 840, 1073, 128, root)}
 </section>
@@ -310,19 +310,19 @@ def work():
 def about():
     root = ''
     A = ABOUT
-    contacts = ''.join(f'''<div style="position:relative;height:calc(85*var(--u));border-top:.6px solid #000;text-align:center;padding-top:calc(10*var(--u))">
+    contacts = ''.join(f'''<div style="position:relative;height:calc(85*var(--u));border-top:.6px solid #2f2f2f;text-align:center;padding-top:calc(10*var(--u))">
 <p class="cap">[ {esc(l)} ]</p><p style="font-size:calc(25*var(--u));line-height:calc(32.5*var(--u));letter-spacing:calc(-1.25*var(--u))">{v}</p></div>'''
                        for l, v in A['contacts'])
     body = f'''{header('About', root)}
 <main>
-<section class="cv" style="--h:299;border-bottom:.6px solid #000">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Behind the Work')}</section>
-<section class="cv" style="--h:130;border-bottom:.6px solid #000">{box(158, 2, 946, 126, 't f R fade', '--fs:35;--lh:42;--ls:-1.75;text-align:center', A['tags'])}</section>
+<section class="cv" style="--h:299;border-bottom:.6px solid #2f2f2f">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Behind the Work')}</section>
+<section class="cv" style="--h:130;border-bottom:.6px solid #2f2f2f">{box(158, 2, 946, 126, 't f R fade', '--fs:35;--lh:42;--ls:-1.75;text-align:center', A['tags'])}</section>
 <section class="cv" style="--h:1243">
 {box(72, 0, 1, 1243, 'vl')}{box(1190, 0, 1, 1243, 'vl')}
 {box(481, 0, 299, 398, 'grow', inner=media_img(A['photo'], 'Seokhyun Yoon'))}
 {box(458, 617, 346, 563, 't f R fade', '--fs:16;--lh:25.6;--ls:-.8;text-align:center', A['bio'])}
 </section>
-<section id="contact" style="border-top:.6px solid #000;padding-bottom:calc(30*var(--u))">
+<section id="contact" style="border-top:.6px solid #2f2f2f;padding-bottom:calc(30*var(--u))">
 <h2 class="f M fade" style="--fs:130;--lh:117;--ls:-9.1;text-align:center;margin:calc(25*var(--u)) 0 calc(18*var(--u));font-weight:400">Contact</h2>
 {contacts}
 </section>
