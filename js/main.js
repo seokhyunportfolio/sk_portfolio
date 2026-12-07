@@ -199,7 +199,12 @@
     if (busy) return;
     busy = true;
     try {
-      const res = await fetch(url.href, { credentials: 'same-origin' });
+      // fade the current page out while the next one loads
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const body = () => [...site.children].filter(c => c !== hdr);
+      const out = still ? Promise.resolve() : Promise.all(body().map(c =>
+        c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }).finished));
+      const [res] = await Promise.all([fetch(url.href, { credentials: 'same-origin' }), out]);
       if (!res.ok) throw 0;
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       const nsite = doc.querySelector('.site');
@@ -220,6 +225,8 @@
       else scrollTo(0, 0);
       lastY = scrollY;
       init(document);
+      // fade the new page in
+      if (!still) body().forEach(c => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' }));
     } catch (e) {
       location.href = url.href;
     } finally {
