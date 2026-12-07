@@ -14,8 +14,9 @@
     await Promise.all(jobs.slice(i, i + 6).map(async ([s, u, m], k) => {
       const src = s.startsWith('@') ? base + s.slice(1) : s;
       try {
-        const b = await (await fetch(src)).blob();
-        const fd = new FormData(); fd.append('file', b, src.split('/').pop());
+        let b = await (await fetch(src)).blob();
+        if (b.size > 9e6 && b.type.startsWith('image/')) { const bm = await createImageBitmap(b); const c = document.createElement('canvas'); const sc = Math.min(1, 2000 / Math.max(bm.width, bm.height)); c.width = Math.round(bm.width * sc); c.height = Math.round(bm.height * sc); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9)); }
+        const fd = new FormData(); fd.append('file', b, src.split('/').pop().replace(/\.gif$/, '.jpg'));
         const r = await fetch('https://mcp.figma.com/mcp/upload/' + u + '/submit?scaleMode=' + (m || 'FILL') + '&currentPageId=0%3A1', { method: 'POST', body: fd });
         if (r.status === 200) ok++; else bad.push((i + k) + ':' + r.status);
       } catch (e) { bad.push((i + k) + ':' + e.message); }
