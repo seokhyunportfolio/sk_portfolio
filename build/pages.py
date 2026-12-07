@@ -420,15 +420,19 @@ HOME = [
 ]
 
 # ---------- Work page list ----------
-WORK = [
-    dict(slug='imone-korean-bbq', type='Identity / Editorial', year='2024', img='W:312506_686861944a544395af98c05dbfadc121~mv2.jpg'),
-    dict(slug='rok-army-summer', type='Illustration', year='2022', img='W:312506_f4024fcb6c4d4cf6aa013f6ab512ce97~mv2.jpg'),
-    dict(slug='samsung-gamer-training', type='Identity / 2D Motion', year='2023', img='W:312506_93c7b229e8ca486bb7f87a2db6615eac~mv2.jpg'),
-    dict(slug='rood-collective', label='Rood', type='Editorial / 2D Motion /\nEvent Managing', year='2023 - 2024', img='W:312506_c630560c59c24330a2698d3391bd3a6d~mv2.jpg'),
-    dict(slug='itv-competition', type='Animation', year='2022', img='W:312506_9f8f66e516ef4e0bb59b21a9c69ccf67~mv2.jpg'),
-    dict(slug='g12-studios', label='G12 Studio', type='UI.UX / 2D Motion', year='2025', img='W:312506_621ff9d5b117402ab3e8e807a18bfc6d~mv2.gif'),
-    dict(slug='posters', type='Posters', year='2022 - 2024', img='W:312506_3d17ea7b9df7403c897bf6b7fae3a6e8~mv2.jpg'),
-]
+# Work lists the same projects as Home, in the same order and wording.
+# Work keeps its own thumbnails; projects without one use Home's.
+WORK_THUMBS = {
+    'imone-korean-bbq': 'W:312506_686861944a544395af98c05dbfadc121~mv2.jpg',
+    'rok-army-summer': 'W:312506_f4024fcb6c4d4cf6aa013f6ab512ce97~mv2.jpg',
+    'samsung-gamer-training': 'W:312506_93c7b229e8ca486bb7f87a2db6615eac~mv2.jpg',
+    'rood-collective': 'W:312506_c630560c59c24330a2698d3391bd3a6d~mv2.jpg',
+    'itv-competition': 'W:312506_9f8f66e516ef4e0bb59b21a9c69ccf67~mv2.jpg',
+    'g12-studios': 'W:312506_621ff9d5b117402ab3e8e807a18bfc6d~mv2.gif',
+    'posters': 'W:312506_3d17ea7b9df7403c897bf6b7fae3a6e8~mv2.jpg',
+}
+WORK = [dict({k: v for k, v in h.items() if k != 'vid'}, img=WORK_THUMBS[h['slug']]) if h['slug'] in WORK_THUMBS else dict(h)
+        for h in HOME]
 
 FACES = ['W:312506_11d35b828f844a1ab20c451c6fa51ca5~mv2.png', 'W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png',
          'W:312506_13aa6d721a4643f3940c311018528bd0~mv2.png', 'W:312506_c8988b1fe4644d2ea24eee7afebfa3fc~mv2.png',
