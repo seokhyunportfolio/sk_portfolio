@@ -5,6 +5,7 @@ Run:  python3 build/gen.py      (from the site folder)
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pages import PAGES, ORDER, HOME, WORK, ABOUT, FACES
+from media import MEDIA
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W_IMG = 'https://static.wixstatic.com/media/'
@@ -16,7 +17,7 @@ STY = {  # name: (family class, size, line-height, letter-spacing)
     'big130': ('M', 130, 117, -9.1), 'cap35': ('R', 35, 42, -1.75), 'lbl15': ('L', 15, 21, -.75),
     'lbl15n': ('L', 15, 21, 0), 'army15': ('M', 15, 24, -.75),
     # Figma styles, in Figma px (scaled on figma pages)
-    'fl': ('M', 16, 20.8, -.16), 'fb': ('R', 16, 20.8, -.16),
+    'fl': ('M', 16, 20.8, -.16), 'fb': ('R', 16, 20.8, -.16), 'fb18': ('R', 18, 23.4, -.18),
 }
 
 def esc(s):
@@ -55,10 +56,12 @@ def text_html(t):
 def media_img(ref, alt='', lazy=True):
     return f'<img src="{img_url(ref)}" alt="{esc(alt)}"{" loading=\"lazy\"" if lazy else ""}>'
 
-def media_vid(ref, poster=None, rate=None):
+def media_vid(ref, poster=None, rate=None, eager=False):
+    """eager: hero videos start as soon as the page opens; the rest start when scrolled into view."""
     p = f' poster="{img_url(poster)}"' if poster else ''
     r = f' data-rate="{rate}"' if rate else ''
-    return f'<video src="{vid_url(ref)}"{p}{r} muted loop playsinline autoplay preload="metadata"></video>'
+    play = ' autoplay preload="auto"' if eager else ' data-lazy preload="none"'
+    return f'<video src="{vid_url(ref)}"{p}{r} muted loop playsinline{play}></video>'
 
 def placeholder(x, y, w, h, name, fx=''):
     """Grey box. If assets/<name> exists the real image is used instead."""
@@ -67,7 +70,20 @@ def placeholder(x, y, w, h, name, fx=''):
         return box(x, y, w, h, fx, inner=f'<img src="{{ROOT}}assets/{name}" alt="" loading="lazy">')
     return box(x, y, w, h, 'ph', f'', inner='') .replace('class="a ph"', f'class="a ph {fx}" data-name="{esc(name)}"')
 
-def parse_sections(spec, figma=False):
+import re as _re
+def resolve(name):
+    """M-line media name -> ('I'|'V', ref, poster)."""
+    if name.startswith('assets/'):
+        if name.endswith(('.mp4', '.webm')):
+            pst = name.rsplit('.', 1)[0] + '-poster.jpg'
+            return 'V', name, pst if os.path.exists(os.path.join(ROOT, pst)) else None
+        return 'I', name, None
+    m = _re.search(r'312506_([0-9a-f]{32})', name)
+    if m and m.group(1) in MEDIA:
+        return MEDIA[m.group(1)]
+    raise KeyError('unknown media ' + name)
+
+def parse_sections(spec, figma=False, eager=False):
     """spec lines -> list of (h, bg, extra, [element html])"""
     secs = []
     cur = None
@@ -113,7 +129,25 @@ def parse_sections(spec, figma=False):
         elif kind == 'V':
             poster = next((a for a in args[1:] if a.startswith(('W:', 'assets/'))), None)
             rate = next((a[5:] for a in args if a.startswith('rate=')), None)
-            e = box(x, y, w, h, fx or 'fade', inner=media_vid(args[0], poster, rate))
+            e = box(x, y, w, h, '' if eager else (fx or 'fade'), inner=media_vid(args[0], poster, rate, eager=eager))
+        elif kind == 'M':
+            # M x,y,w,h name [contain] [r=radius] [fx=..] [poster=assets/..]
+            mk, ref, pst = resolve(args[0])
+            pst = next((a[7:] for a in args if a.startswith('poster=')), pst)
+            fit = ' fit-contain' if 'contain' in args else ''
+            rad = next((f'border-radius:calc({fmt(float(a[2:]) * k)}*var(--u));overflow:hidden' for a in args if a.startswith('r=')), '')
+            fxc = '' if eager else (fx or 'fade')
+            inner = media_vid(ref, pst, eager=eager) if mk == 'V' else media_img(ref, txt, lazy=not eager)
+            e = box(x, y, w, h, fxc + fit, rad, inner)
+        elif kind == 'TX':
+            # TX x,y,w,h fam fs lh ls colour align :: text   (Figma px)
+            fam, fs, lh, ls, color, align = args[0], float(args[1]), float(args[2]), float(args[3]), args[4], args[5]
+            e = box(x, y, w, h, f't f {fam} {fx or "fade"}',
+                    f'--fs:{fmt(fs * k)};--lh:{fmt(lh * k)};--ls:{fmt(ls * k)};color:{color};text-align:{align}',
+                    text_html(txt))
+        elif kind == 'BOX':
+            rad = next((f';border-radius:calc({fmt(float(a[2:]) * k)}*var(--u))' for a in args if a.startswith('r=')), '')
+            e = box(x, y, w, h, '', f'background:{args[0]}{rad}')
         elif kind == 'L':
             c = args[0] if args else (cur['lc'] or '#2f2f2f')
             e = box(x, y, w, h, 'vl' if w <= 2 else 'hl', f'--lc:{c};height:{"auto" if w > 2 else ""}')
@@ -137,6 +171,18 @@ def parse_sections(spec, figma=False):
             e = (f'<div class="a car fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};--gap:{fmt(gap)};--ch:{fmt(ch)}" aria-roledescription="carousel">'
                  f'<div class="track">{cells}</div>{nav_html()}'
                  f'{f"<div class=dots>{dots}</div>" if dots else ""}</div>')
+        elif kind == 'MCAR':
+            # MCAR x,y,w,h :: title::text::image || ...   (text column 330, image 723x850 beside it)
+            slides = [[p.strip() for p in s.split('::')] for s in txt.split(' || ')]
+            st = f'--fs:{fmt(18*k)};--lh:{fmt(23.4*k)};--ls:{fmt(-.18*k)};color:#2f2f2f'
+            texts = ''.join(f'<div class="slide{" on" if i == 0 else ""}"><p class="f M" style="{st}">{esc(t)}</p>'
+                            f'<p class="f R" style="{st};margin-top:calc({fmt(12*k)}*var(--u))">{esc(b)}</p></div>'
+                            for i, (t, b, _) in enumerate(slides))
+            imgs = ''.join(f'<img class="{"on" if i == 0 else ""}" src="{{ROOT}}assets/{im}" alt="{esc(t)}" loading="lazy">' for i, (t, _, im) in enumerate(slides))
+            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(slides)))
+            e = (f'<div class="a mcar fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)}">'
+                 f'<div class="mtx" style="width:calc({fmt(330*k)}*var(--u))"><div class="slides">{texts}</div>{nav_html()}<div class="dots">{dots}</div></div>'
+                 f'<div class="mim" style="left:calc({fmt(372*k)}*var(--u));width:calc({fmt(723.4*k)}*var(--u))">{imgs}</div></div>')
         elif kind == 'TCAR':
             slides = [s.split('::') for s in txt.split(' || ')]
             fam, fs, lh, ls = STY['fl']
@@ -189,7 +235,7 @@ def site_footer(root, faces):
 <div class="faces" aria-hidden="true">{fimg}</div>
 <a class="hi" href="{root}about.html#contact">Say Hi</a>
 <nav class="links" aria-label="Footer"><a href="{root}work.html">Work</a><a href="{root}about.html">About</a><a href="{root}about.html#contact">Contact</a><a href="https://www.linkedin.com/in/seokhyun-yoon-873a29232/" target="_blank" rel="noopener">Linkedin</a></nav>
-<div class="copy">© 2026 by SEOKHYUN YOON.</div>
+<div class="copy">© 2026 by Seokhyun Yoon.</div>
 </footer>'''
 
 import hashlib
@@ -228,27 +274,23 @@ def project(slug, P, root='../'):
     pt_bg = '#2f2f2f' if dark else '#f7f7f7'
     pt_ink = '#f7f7f7' if dark else '#2f2f2f'
     hero = P['hero']
-    hm = ''
-    if 'img' in hero:
-        hm = media_img(hero['img'], P['name'], False)
-    elif 'ph' in hero:
-        p = os.path.join(ROOT, 'assets', hero['ph'])
-        hm = f'<img src="{root}assets/{hero["ph"]}" alt="">' if os.path.exists(p) else ''
-    elif 'vid' in hero:
-        x, y, w, h = hero['box']
-        hm = box(x, y, w, h, '', inner=media_vid(hero['vid'], hero.get('poster')))
+    hsec = parse_sections(f"S {hero.get('h', 1200)} {hero['bg']}\n" + hero.get('spec', ''), True, eager=True)[0]
+    hels = ''.join(e for _, _, e in hsec['els'])
     t1, t2 = P['title']
+    link = f'<a class="site-link" href="{P["link"]}" target="_blank" rel="noopener">Check the website here</a>' if P.get('link') else ''
+    ni = os.path.join('assets', 'next', slug + '.jpg')
+    nimg = f'<img class="npimg" src="{root}{ni}" alt="" loading="lazy">' if os.path.exists(os.path.join(ROOT, ni)) else ''
     body = f'''{header('', root)}
 <main>
-<section class="hero" style="background:{hero['bg']}">{hm}</section>
+<section class="cv hero" style="--h:{fmt(hsec['h'])};background:{hero['bg']}">{hels}</section>
 <section class="pt" style="--pt-bg:{pt_bg};--pt-ink:{pt_ink}"><div class="grid">
 {detail_cols(P['details'])}
-<div class="right"><h1 class="ttl"><span class="k">{esc(t1)}</span>\n<span class="g">{esc(t2)}</span></h1><p class="body13">{esc(P['intro'])}</p></div>
+<div class="right"><h1 class="ttl"><span class="k">{esc(t1)}</span>\n<span class="g">{esc(t2)}</span></h1><p class="body13">{esc(P['intro'])}</p>{link}</div>
 </div></section>
-{render_sections(parse_sections(P['body'], P.get('figma', False)))}
-<section class="fs" style="--pt-bg:{pt_bg};--pt-ink:{pt_ink}"><h2 class="ttl"><span class="k">{esc(t1)}</span>\n<span class="g">{esc(P['tagline'])}</span></h2>{detail_cols(P['details'])}</section>
+{render_sections(parse_sections(P['body'], P.get('figma', True)))}
+<section class="fs" style="--pt-bg:{pt_bg};--pt-ink:{pt_ink}"><h2 class="ttl"><span class="k">{esc(P.get('title_short', t1))}</span>\n<span class="g">{esc(P['tagline'])}</span></h2>{detail_cols(P['details'])}</section>
 </main>
-<footer class="np"><span class="lbl">Next Project</span>
+<footer class="np" style="color:{P.get('np_ink', '#f3f3f3')}">{nimg}<span class="lbl">Next Project</span>
 <a class="nx" href="{P['next'][0]}.html"><b>{esc(P['next'][1])}</b><span>{esc(P['next'][2])}</span></a>
 <div class="foot"><span>Designed by Seokhyun Yoon ©2026 All Rights Reserved</span><a href="{root}assets/resume.pdf">Resume PDF ↓</a><a href="{root}assets/portfolio.pdf">Portfolio PDF ↓</a></div>
 </footer>'''
@@ -272,7 +314,7 @@ def list_rows(items, rh, pic, tx, yx, arrow_y, root):
         rows.append(f'''<a class="row" href="{root}projects/{it['slug']}.html" style="--rh:{rh};--tx:{tx};--yx:{yx};--px:{px};--py:{py};--pw:{pw};--ph:{ph}">
 <span class="num cap">[ {i:02d} ]</span><span class="nm">{esc(it.get('label', P['name']))}</span>
 <span class="arr" style="top:calc({arrow_y}*var(--u))" aria-hidden="true">{ARROW}</span>
-<span class="pic{"" if media else " ph0"}">{media or "<i></i>"}</span>
+<span class="pic{"" if media else " ph0"}{" blk" if it.get("blk") else ""}">{media or "<i></i>"}</span>
 <span class="ty cap">[ Type ]<span class="sub">{esc(it['type'])}</span></span>
 <span class="yr cap">[ Year ]<span class="sub">{esc(it['year'])}</span></span>
 </a>''')
@@ -283,7 +325,7 @@ def home():
     body = f'''{header('', root)}
 <main>
 <section class="cv" style="--h:798;background:#fff;border-bottom:.6px solid #2f2f2f">
-{box(0, 216, 1262, 252, '', inner=media_vid('V:312506_5c826d49abf04eb28d26c940d5406e97', 'W:312506_5c826d49abf04eb28d26c940d5406e97f000.jpg'))}
+{box(0, 216, 1262, 252, '', inner=media_vid('V:312506_5c826d49abf04eb28d26c940d5406e97', 'W:312506_5c826d49abf04eb28d26c940d5406e97f000.jpg', eager=True))}
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ky( )n — Seokhyun Yoon, brand designer and 2D motion artist based in London</h1>
 {box(571, 665, 118, 109, 'fit-contain face', inner=media_img('W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png', 'Illustrated self-portrait'))}
 </section>

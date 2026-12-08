@@ -164,6 +164,15 @@
       car.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
     });
 
+    // market carousel (text + image)
+    root.querySelectorAll('.mcar').forEach(c => {
+      const sl = [...c.querySelectorAll('.slide')], im = [...c.querySelectorAll('.mim img')], dots = [...c.querySelectorAll('.dots i')];
+      let i = 0;
+      const go = n => { i = (n + sl.length) % sl.length; [sl, im, dots].forEach(g => g.forEach((s, k) => s.classList.toggle('on', k === i))); };
+      c.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
+      c.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+    });
+
     // text carousels (NOAT verbal identity markets)
     root.querySelectorAll('.tcar').forEach(c => {
       const sl = [...c.querySelectorAll('.slide')];
@@ -182,9 +191,16 @@
       set(); v.addEventListener('loadedmetadata', set); v.addEventListener('play', set);
     });
 
-    // keep muted looping videos playing only when visible
-    const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }));
-    root.querySelectorAll('video[autoplay]').forEach(v => vio.observe(v));
+    // videos: hero videos (autoplay) start as soon as the page opens;
+    // every other video waits until it is scrolled into view, then plays (and pauses when it leaves)
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (v.preload === 'none') v.preload = 'auto';
+        v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
+    }), { rootMargin: '0px 0px -10% 0px' });
+    root.querySelectorAll('video[autoplay], video[data-lazy]').forEach(v => vio.observe(v));
     cleanups.push(() => vio.disconnect());
   }
 
