@@ -224,6 +224,31 @@
 
     // videos: hero videos (autoplay) start as soon as the page opens;
     // every other video waits until it is scrolled into view, then plays (and pauses when it leaves)
+    // Safari: set muted/inline as properties (not only attributes), start hero videos at once,
+    // retry when data arrives, when the tab comes back, and on the first touch/scroll/key
+    const heroes = [...root.querySelectorAll('video[autoplay]')];
+    root.querySelectorAll('video').forEach(v => {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+      v.loop = true;
+      v.addEventListener('ended', () => { v.currentTime = 0; v.play().catch(() => {}); });
+    });
+    const kick = () => heroes.forEach(v => { if (v.paused) { v.muted = true; v.play().catch(() => {}); } });
+    heroes.forEach(v => {
+      v.preload = 'auto';
+      if (v.readyState === 0) v.load();
+      ['loadedmetadata', 'loadeddata', 'canplay', 'stalled', 'suspend'].forEach(ev => v.addEventListener(ev, kick));
+    });
+    kick();
+    requestAnimationFrame(kick);
+    const evs = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove'];
+    const once = () => { kick(); if (heroes.every(v => !v.paused)) evs.forEach(ev => removeEventListener(ev, once)); };
+    evs.forEach(ev => addEventListener(ev, once, { passive: true }));
+    const vis = () => { if (!document.hidden) kick(); };
+    document.addEventListener('visibilitychange', vis);
+    addEventListener('pageshow', kick);
+    cleanups.push(() => { evs.forEach(ev => removeEventListener(ev, once)); document.removeEventListener('visibilitychange', vis); removeEventListener('pageshow', kick); });
+
     const vio = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) {
