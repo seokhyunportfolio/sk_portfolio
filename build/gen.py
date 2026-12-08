@@ -306,7 +306,7 @@ def project(slug, P, root='../'):
 </main>
 <footer class="np">{nimg}<div class="scr" aria-hidden="true"></div><span class="lbl">Next Project</span>
 <a class="nx" href="{P['next'][0]}.html"><b>{esc(P['next'][1])}</b><span>{esc(P['next'][2])}</span></a>
-<div class="foot"><span>Designed by Seokhyun Yoon ©2026 All Rights Reserved</span><a href="{root}assets/resume.pdf">Resume PDF ↓</a><a href="{root}assets/portfolio.pdf">Portfolio PDF ↓</a></div>
+<div class="foot"><span>Designed by Seokhyun Yoon ©2026 All Rights Reserved</span><a href="{root}assets/resume.pdf" download="Seokhyun_Yoon_CV.pdf">Resume PDF ↓</a><a href="{root}assets/portfolio.pdf" download="Seokhyun_Yoon_Portfolio_2026.pdf">Portfolio PDF ↓</a></div>
 </footer>'''
     body = body.replace('{ROOT}', root)
     return doc(f'{P["name"]} — Seokhyun Yoon', body, root, P.get('page_bg', pt_bg), P['intro'][:150])
