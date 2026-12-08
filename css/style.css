@@ -3,7 +3,7 @@
    and scales with the window, like the Wix "scale proportionally" sections. */
 
 @font-face{font-family:"SatoshiR";src:url(https://static.wixstatic.com/ufonts/b57df7_2d51552ba4854b449e16cdf5119be9c6/woff2/file.woff2) format("woff2"),url(https://static.wixstatic.com/ufonts/b57df7_2d51552ba4854b449e16cdf5119be9c6/woff/file.woff) format("woff");font-display:swap}
-@font-face{font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;src:url(https://static.wixstatic.com/ufonts/b57df7_70a0a63065ab4e5f818e1b6e351b5ff4/woff2/file.woff2) format("woff2"),url(https://static.wixstatic.com/ufonts/b57df7_70a0a63065ab4e5f818e1b6e351b5ff4/woff/file.woff) format("woff");font-display:swap}
+@font-face{font-family:"SatoshiM";src:url(https://static.wixstatic.com/ufonts/b57df7_70a0a63065ab4e5f818e1b6e351b5ff4/woff2/file.woff2) format("woff2"),url(https://static.wixstatic.com/ufonts/b57df7_70a0a63065ab4e5f818e1b6e351b5ff4/woff/file.woff) format("woff");font-display:swap}
 @font-face{font-family:"LabelF";src:url(https://static.wixstatic.com/ufonts/b57df7_704def2eef0c4690be5de328fff3b77e/woff2/file.woff2) format("woff2"),url(https://static.wixstatic.com/ufonts/b57df7_704def2eef0c4690be5de328fff3b77e/woff/file.woff) format("woff");font-display:swap}
 @font-face{font-family:"LogoF";src:url(https://static.wixstatic.com/ufonts/b57df7_bfb51f2f3474498ab2a702a0e42c56c7/woff2/file.woff2) format("woff2"),url(https://static.wixstatic.com/ufonts/b57df7_bfb51f2f3474498ab2a702a0e42c56c7/woff/file.woff) format("woff");font-display:swap}
 
@@ -80,12 +80,12 @@ p{margin:0}
 .np>*{z-index:1}
 .np .npimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .np:has(.nx:hover) .npimg{transform:scale(1.03)}
-.np .lbl{position:absolute;left:calc(23.4*var(--u));top:calc(23.4*var(--u));font-family:"SatoshiM"}
+.np .lbl{position:absolute;left:calc(23.4*var(--u));top:calc(23.4*var(--u));font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif}
 .np .nx{position:absolute;left:calc(193.6*var(--u));top:calc(23.4*var(--u));display:block}
 .np .nx b{font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-weight:400;display:block;transition:opacity .2s}
 .np .nx span{display:block;white-space:pre-line;margin-top:calc(12.4*var(--u));font-size:calc(10.22*var(--u));line-height:calc(13.29*var(--u))}
 .np .nx:hover b{opacity:.6}
-.np .foot{position:absolute;left:calc(24*var(--u));right:calc(30*var(--u));bottom:calc(32*var(--u));display:flex;font-family:"SatoshiM";font-size:calc(13.15*var(--u));line-height:calc(17.1*var(--u))}
+.np .foot{position:absolute;left:calc(24*var(--u));right:calc(30*var(--u));bottom:calc(32*var(--u));display:flex;font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:calc(13.15*var(--u));line-height:calc(17.1*var(--u))}
 .np .foot span:first-child{flex:1}
 .np .foot a{margin-left:calc(24*var(--u))}
 .np .foot a:hover{text-decoration:underline}
@@ -134,9 +134,9 @@ p{margin:0}
 .car .track::-webkit-scrollbar{display:none}
 .car .cell{flex:none;scroll-snap-align:start;height:calc(var(--ch)*var(--u));position:relative}
 .car .nav{display:flex;margin-top:calc(11.7*var(--u))}
-.car .nav button,.tcar .nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:calc(5*var(--u));padding:calc(7.6*var(--u)) calc(13*var(--u)) calc(9.9*var(--u));font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:calc(13.15*var(--u));line-height:calc(17.1*var(--u));letter-spacing:calc(-.66*var(--u));color:#2f2f2f}
-.car .nav button:hover,.tcar .nav button:hover{opacity:.55}
-.car .nav button:focus-visible,.tcar .nav button:focus-visible{outline:1px solid #2f2f2f}
+.car .nav button,.tcar .nav button,.mcar .nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:calc(5*var(--u));padding:calc(7.6*var(--u)) calc(13*var(--u)) calc(9.9*var(--u));font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:calc(13.15*var(--u));line-height:calc(17.1*var(--u));letter-spacing:calc(-.66*var(--u));color:#2f2f2f}
+.car .nav button:hover,.tcar .nav button:hover,.mcar .nav button:hover{opacity:.55}
+.car .nav button:focus-visible,.tcar .nav button:focus-visible,.mcar .nav button:focus-visible{outline:1px solid #2f2f2f}
 .dots{display:flex;gap:calc(5.1*var(--u));margin-top:calc(7.3*var(--u))}
 .dots i{width:calc(7.3*var(--u));height:calc(7.3*var(--u));border-radius:50%;background:#d9d9d9;transition:background .3s}
 .dots i.on{background:#2f2f2f}
