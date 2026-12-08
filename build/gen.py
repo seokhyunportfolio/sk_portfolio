@@ -275,7 +275,18 @@ def project(slug, P, root='../'):
     pt_ink = '#f7f7f7' if dark else '#2f2f2f'
     hero = P['hero']
     hsec = parse_sections(f"S {hero.get('h', 1200)} {hero['bg']}\n" + hero.get('spec', ''), True, eager=True)[0]
-    hels = ''.join(e for _, _, e in hsec['els'])
+    # hero fills the browser viewport: full-bleed media cover it, smaller media stay centred and scale with its height
+    hh = float(hero.get('h', 1200))
+    hspecs = [l.split() for l in hero.get('spec', '').split('\n') if l.strip()]
+    hparts = []
+    for (_, _, e), sp in zip(hsec['els'], hspecs):
+        x, y, w, h = (float(v) for v in sp[1].split(','))
+        if w >= 1728 - 1:
+            e = e.replace('class="a ', 'class="a hfull ', 1)
+        else:
+            e = e.replace('class="a ', 'class="a hctr ', 1).replace('style="', f'style="--cx:{(x + w / 2) / 1728:.4f};--cy:{(y + h / 2) / hh:.4f};--hp:{h / hh:.4f};--ar:{w / h:.4f};', 1)
+        hparts.append(e)
+    hels = ''.join(hparts)
     t1, t2 = P['title']
     link = f'<a class="site-link" href="{P["link"]}" target="_blank" rel="noopener">Check the website here</a>' if P.get('link') else ''
     ni = os.path.join('assets', 'next', slug + '.jpg')
@@ -290,7 +301,7 @@ def project(slug, P, root='../'):
 {render_sections(parse_sections(P['body'], P.get('figma', True)))}
 <section class="fs" style="--pt-bg:{pt_bg};--pt-ink:{pt_ink}"><h2 class="ttl"><span class="k">{esc(P.get('title_short', t1))}</span>\n<span class="g">{esc(P['tagline'])}</span></h2>{detail_cols(P['details'])}</section>
 </main>
-<footer class="np" style="color:{P.get('np_ink', '#f3f3f3')}">{nimg}<span class="lbl">Next Project</span>
+<footer class="np">{nimg}<div class="scr" aria-hidden="true"></div><span class="lbl">Next Project</span>
 <a class="nx" href="{P['next'][0]}.html"><b>{esc(P['next'][1])}</b><span>{esc(P['next'][2])}</span></a>
 <div class="foot"><span>Designed by Seokhyun Yoon ©2026 All Rights Reserved</span><a href="{root}assets/resume.pdf">Resume PDF ↓</a><a href="{root}assets/portfolio.pdf">Portfolio PDF ↓</a></div>
 </footer>'''

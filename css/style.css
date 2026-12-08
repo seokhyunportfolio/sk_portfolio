@@ -61,6 +61,9 @@ p{margin:0}
 
 /* ---------- hero ---------- */
 .hero{overflow:hidden}
+.hero.cv{height:100vh;height:100svh}
+.hero .a.hfull{left:0;top:0;width:100%;height:100%}
+.hero .a.hctr{left:calc(var(--cx)*100%);top:calc(var(--cy)*100%);width:auto;height:calc(var(--hp)*100%);aspect-ratio:var(--ar);max-width:92%;transform:translate(-50%,-50%)}
 .face{z-index:5;pointer-events:none;will-change:transform}
 
 /* ---------- page title / footer summary / next project ---------- */
@@ -76,18 +79,19 @@ p{margin:0}
 .body13{font-size:calc(13*var(--u));line-height:calc(16.9*var(--u));letter-spacing:calc(-.13*var(--u));white-space:pre-line;margin-top:calc(24*var(--u));width:calc(503*var(--u))}
 .pt .right{width:calc(503*var(--u))}
 .fs{background:var(--pt-bg);color:var(--pt-ink);border-top:.75px solid var(--pt-ink);padding:calc(59*var(--u)) calc(24*var(--u)) calc(59*var(--u));display:grid;grid-template-columns:calc(528*var(--u)) 1fr}
-.np{position:relative;overflow:hidden;background:#4f4f4f;color:#f3f3f3;height:calc(600*var(--u));font-size:calc(11.68*var(--u));line-height:calc(15.19*var(--u));letter-spacing:calc(-.12*var(--u))}
-.np>*{z-index:1}
-.np .npimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.np:has(.nx:hover) .npimg{transform:scale(1.03)}
-.np .lbl{position:absolute;left:calc(23.4*var(--u));top:calc(23.4*var(--u));font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif}
-.np .nx{position:absolute;left:calc(193.6*var(--u));top:calc(23.4*var(--u));display:block}
-.np .nx b{font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-weight:400;display:block;transition:opacity .2s}
-.np .nx span{display:block;white-space:pre-line;margin-top:calc(12.4*var(--u));font-size:calc(10.22*var(--u));line-height:calc(13.29*var(--u))}
+.np{position:relative;overflow:hidden;background:rgba(79,79,79,.2);color:#f3f3f3;height:500px;font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:18px;line-height:23.4px;letter-spacing:-.18px}
+.np>*{position:absolute;z-index:2}
+.np .npimg{inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.np .scr{inset:0;z-index:1;background:rgba(0,0,0,.56);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:opacity .6s ease}
+.np:hover .scr,.np:focus-within .scr{opacity:0}
+.np .lbl{left:32px;top:32px}
+.np .nx{left:276px;top:32px;display:block}
+.np .nx b{font-weight:400;display:block;transition:opacity .2s}
+.np .nx span{display:block;white-space:pre-line;margin-top:17px;font-family:"SatoshiR",Helvetica,Arial,sans-serif;font-size:14px;line-height:18.2px;letter-spacing:-.28px}
 .np .nx:hover b{opacity:.6}
-.np .foot{position:absolute;left:calc(24*var(--u));right:calc(30*var(--u));bottom:calc(32*var(--u));display:flex;font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:calc(13.15*var(--u));line-height:calc(17.1*var(--u))}
+.np .foot{left:32px;right:32px;bottom:32px;display:flex;align-items:center;gap:36px}
 .np .foot span:first-child{flex:1}
-.np .foot a{margin-left:calc(24*var(--u))}
+.np .foot a{padding:10.5px 17.8px 13.6px;letter-spacing:-.9px}
 .np .foot a:hover{text-decoration:underline}
 
 /* ---------- home ---------- */
@@ -178,9 +182,6 @@ p{margin:0}
   .cv>.vl,.cv>.hl{display:none}
   .f{font-size:min(calc(var(--fs)*1px),14vw);line-height:1.3;letter-spacing:-.01em}
   .f[style*="--fs:13"],.f[style*="--fs:10"]{font-size:14px}
-  .hero.cv{height:60vh;display:block;padding:0}
-  .hero.cv>.a{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto}
-  .np .npimg{position:absolute}
   .mcar{position:relative!important;height:auto!important;aspect-ratio:auto!important;display:flex;flex-direction:column-reverse;gap:16px}
   .mcar .mtx,.mcar .mim,.mcar .slides,.mcar .mtx .nav,.mcar .mtx .dots{position:relative;left:auto!important;top:auto;width:100%!important}
   .mcar .mim{aspect-ratio:723/850}
@@ -191,10 +192,9 @@ p{margin:0}
   .lab,.val{font-size:12px;line-height:1.35}
   .ttl{font-size:30px;line-height:1.05}
   .body13,.pt .right{width:auto;font-size:15px;line-height:1.45}
-  .np{height:auto;padding:24px 16px 80px;font-size:14px;line-height:1.35}
-  .np .lbl,.np .nx{position:static}.np .nx{margin-top:12px}
-  .np .nx span{font-size:14px;line-height:1.35}
-  .np .foot{left:16px;right:16px;bottom:20px;flex-wrap:wrap;gap:6px}
+  .np{font-size:16px;line-height:1.3}
+  .np .lbl{left:16px;top:20px}.np .nx{left:16px;top:56px}
+  .np .foot{left:16px;right:16px;bottom:16px;flex-wrap:wrap;gap:4px 16px}.np .foot span:first-child{flex-basis:100%}.np .foot a{padding:6px 0}
   .list .row{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:16px}
   .list .row>*{position:static!important}
   .list.stack .row{transform:none!important}
