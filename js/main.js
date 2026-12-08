@@ -35,9 +35,21 @@
 
   // ---------- per-page effects (run on load and after every page change) ----------
   let cleanups = [];
-  let grows = [], pics = [], cols = [], stack = [];
+  let grows = [], pics = [], cols = [], stack = [], abt = null;
 
   const tick = () => {
+    // about: portrait grows from a narrow strip to the middle third while the column lines close in on it
+    if (abt) {
+      const r = abt.sec.getBoundingClientRect(), u = abt.sec.offsetWidth / 1262;
+      const p = innerWidth <= 700 || rm ? 1 : Math.min(1, Math.max(0, 1 - r.top / (abt.top0 * u)));
+      const L = (a, b) => (a + (b - a) * p).toFixed(2);
+      const w = 221 + (420 - 221) * p;
+      abt.pic.style.setProperty('--w', w.toFixed(2));
+      abt.pic.style.setProperty('--hh', (w * 398 / 299).toFixed(2));
+      abt.pic.style.setProperty('--x', (631 - w / 2).toFixed(2));
+      abt.l.style.setProperty('--x', L(18, 421));
+      abt.r.style.setProperty('--x', L(1244, 841));
+    }
     if (rm) return;
     const H = innerHeight;
     for (const el of grows) {
@@ -103,6 +115,8 @@
     cleanups.push(() => io.disconnect());
 
     grows = [...root.querySelectorAll('.grow')];
+    const abs = root.querySelector('.ab-photo');
+    abt = abs ? { sec: abs, pic: abs.querySelector('.ab-pic'), l: abs.querySelector('.ab-l'), r: abs.querySelector('.ab-r'), top0: 429 } : null;
     pics = [...root.querySelectorAll('.list .pic')];
     cols = [...root.querySelectorAll('.col')];
     stack = [...root.querySelectorAll('.list.stack .row')];

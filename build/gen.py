@@ -369,21 +369,23 @@ def about():
     contacts = ''.join(f'''<div style="position:relative;height:calc(85*var(--u));border-top:.6px solid #2f2f2f;text-align:center;padding-top:calc(10*var(--u))">
 <p class="cap">[ {esc(l)} ]</p><p style="font-size:calc(25*var(--u));line-height:calc(32.5*var(--u));letter-spacing:calc(-1.25*var(--u))">{v}</p></div>'''
                        for l, v in A['contacts'])
+    # Wix-style scroll interactions: title and tagline pin and get covered by what follows;
+    # the two column lines close in on the portrait while it grows to the middle third; Contact pins under its rows
     body = f'''{header('About', root)}
-<main>
-<section class="cv" style="--h:299;border-bottom:.6px solid #2f2f2f">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Behind the Work')}</section>
-<section class="cv" style="--h:130;border-bottom:.6px solid #2f2f2f">{box(158, 2, 946, 126, 't f R fade', '--fs:35;--lh:42;--ls:-1.75;text-align:center', A['tags'])}</section>
-<section class="cv" style="--h:1243">
-{box(72, 0, 1, 1243, 'vl')}{box(1190, 0, 1, 1243, 'vl')}
-{box(481, 0, 299, 398, 'grow', inner=media_img(A['photo'], 'Seokhyun Yoon'))}
-{box(458, 617, 346, 563, 't f R fade', '--fs:16;--lh:25.6;--ls:-.8;text-align:center', A['bio'])}
+<main class="about">
+<section class="cv ab-pin" style="--h:299;border-bottom:.6px solid #2f2f2f;z-index:1">{box(40, 121, 1181, 117, 't f M fade', '--fs:130;--lh:117;--ls:-9.1;text-align:center', 'Behind the Work')}</section>
+<section class="cv ab-pin" style="--h:130;border-bottom:.6px solid #2f2f2f;z-index:2">{box(158, 2, 946, 126, 't f R fade', '--fs:35;--lh:42;--ls:-1.75;text-align:center', A['tags'])}</section>
+<section class="cv ab-photo" style="--h:1243;z-index:3">
+{box(18, 0, 1, 1243, 'vl ab-l')}{box(1244, 0, 1, 1243, 'vl ab-r')}
+{box(520.5, 0, 221, 294.2, 'grow ab-pic', inner=media_img(A['photo'], 'Seokhyun Yoon', False))}
+{box(441, 600, 380, 563, 't f R fade', '--fs:16;--lh:25.6;--ls:-.8;text-align:center', A['bio'])}
 </section>
-<section id="contact" style="border-top:.6px solid #2f2f2f;padding-bottom:calc(30*var(--u))">
-<h2 class="f M fade" style="--fs:130;--lh:117;--ls:-9.1;text-align:center;margin:calc(25*var(--u)) 0 calc(18*var(--u));font-weight:400">Contact</h2>
-{contacts}
+<section id="contact" class="ab-contact">
+<h2 class="f M ab-pin" style="--fs:130;--lh:117;--ls:-9.1;text-align:center;margin:0;padding:calc(25*var(--u)) 0 calc(18*var(--u));font-weight:400;border-top:.6px solid #2f2f2f;z-index:4">Contact</h2>
+<div class="ab-rows">{contacts}<div style="height:calc(30*var(--u))"></div></div>
 </section>
-</main>
-{site_footer(root, A['faces'])}'''
+{site_footer(root, A['faces'])}
+</main>'''
     return doc('About — Seokhyun Yoon', body, root)
 
 def main():
