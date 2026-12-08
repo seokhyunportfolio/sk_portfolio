@@ -178,7 +178,10 @@ def parse_sections(spec, figma=False, eager=False):
             texts = ''.join(f'<div class="slide{" on" if i == 0 else ""}"><p class="f M" style="{st}">{esc(t)}</p>'
                             f'<p class="f R" style="{st};margin-top:calc({fmt(12*k)}*var(--u))">{esc(b)}</p></div>'
                             for i, (t, b, _) in enumerate(slides))
-            imgs = ''.join(f'<img class="{"on" if i == 0 else ""}" src="{{ROOT}}assets/{im}" alt="{esc(t)}" loading="lazy">' for i, (t, _, im) in enumerate(slides))
+            # each market holds a group of images that cycle on their own; only the CTA changes market
+            imgs = ''.join(f'<div class="grp{" on" if i == 0 else ""}">' + ''.join(
+                f'<img class="{"on" if j == 0 else ""}" src="{{ROOT}}assets/{one}" alt="{esc(t)} ad {j + 1}" decoding="async">'
+                for j, one in enumerate(im.split(','))) + '</div>' for i, (t, _, im) in enumerate(slides))
             dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(slides)))
             e = (f'<div class="a mcar fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)}">'
                  f'<div class="mtx" style="width:calc({fmt(330*k)}*var(--u))"><div class="slides">{texts}</div>{nav_html()}<div class="dots">{dots}</div></div>'

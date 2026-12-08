@@ -152,7 +152,9 @@ p{margin:0}
 .mcar .mtx .nav{position:absolute;left:0;right:0;top:calc(364.4*var(--u));display:flex}
 .mcar .mtx .dots{position:absolute;left:0;right:0;top:calc(406*var(--u));margin:0}
 .mcar .mim{position:absolute;top:0;height:100%;overflow:hidden;background:#dedddb}
-.mcar .mim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.mcar .mim .grp{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.mcar .mim .grp.on{opacity:1;visibility:visible;transition:opacity .5s}
+.mcar .mim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
 .mcar .mim img.on{opacity:1}
 .site-link{display:inline-block;margin-top:calc(23.4*var(--u));font-family:"SatoshiM","SatoshiR",Helvetica,Arial,sans-serif;font-size:calc(13.15*var(--u));line-height:calc(17.1*var(--u));letter-spacing:calc(-.13*var(--u));text-decoration:underline;text-underline-offset:.2em;color:var(--pt-ink)}
 .site-link:hover{opacity:.6}

@@ -164,13 +164,30 @@
       car.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
     });
 
-    // market carousel (text + image)
+    // market carousel (text + image): the CTA is the only way to change market;
+    // inside a market its images cross-fade on their own — first image 2.5s, then 1.5s each, looping
     root.querySelectorAll('.mcar').forEach(c => {
-      const sl = [...c.querySelectorAll('.slide')], im = [...c.querySelectorAll('.mim img')], dots = [...c.querySelectorAll('.dots i')];
-      let i = 0;
-      const go = n => { i = (n + sl.length) % sl.length; [sl, im, dots].forEach(g => g.forEach((s, k) => s.classList.toggle('on', k === i))); };
+      const sl = [...c.querySelectorAll('.slide')], grps = [...c.querySelectorAll('.mim .grp')], dots = [...c.querySelectorAll('.dots i')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, j = 0, timer = null, inView = false;
+      const imgs = () => [...grps[i].querySelectorAll('img')];
+      const show = n => { j = n; imgs().forEach((im, k) => im.classList.toggle('on', k === j)); };
+      const stop = () => { clearTimeout(timer); timer = null; };
+      const tick = () => {
+        stop();
+        if (still || !inView || imgs().length < 2) return;
+        timer = setTimeout(() => { show((j + 1) % imgs().length); tick(); }, j === 0 ? 2500 : 1500);
+      };
+      const go = n => {
+        i = (n + sl.length) % sl.length;
+        [sl, grps, dots].forEach(g => g.forEach((s, k) => s.classList.toggle('on', k === i)));
+        show(0); tick();
+      };
       c.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
       c.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+      const io = new IntersectionObserver(es => { inView = es[0].isIntersecting; inView ? tick() : stop(); });
+      io.observe(c);
+      cleanups.push(() => { io.disconnect(); stop(); });
     });
 
     // text carousels (NOAT verbal identity markets)
