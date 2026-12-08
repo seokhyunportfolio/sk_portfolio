@@ -102,10 +102,10 @@ T 32,113,386,115 fb18 #2f2f2f :: We moved away from the grainy, 45-degree illust
 P 468,80,1228,900 threshold/n-illustration.jpg
 S 2257 #f7f7f7
 P 32,80,647,627 threshold/n-coins.jpg
-P 1057,80,640,730 threshold/04-coin-motion.jpg
+M 1057,80,640,730 assets/threshold/coin.mp4
 T 1057,932,639,21 fl #2f2f2f :: Coins in Motion
 T 1057,965,610,92 fb18 #2f2f2f :: At the heart of the site, coins flip from Bitcoin orange to tBTC black, turning the product's promise into a single moment. I created the 2D vector artwork for both coins and art-directed their motion, which 3D artists Jason Kerley and Bartek Radziejewski brought to life.
-P 279,1177,1170,1000 threshold/05-mobile.jpg
+M 279,1177,1170,1000 assets/threshold/mobile.mp4
 S 1615 #f7f7f7
 T 32,80,157,21 fl #2f2f2f :: Proof in Numbers
 T 239,80,511,69 fb18 #2f2f2f :: Rather than explaining security in paragraphs, we let the figures speak. Large, clean numerals and a single highlighted card put the network's track record front and centre.
