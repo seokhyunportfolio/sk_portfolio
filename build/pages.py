@@ -69,14 +69,14 @@ P 32,199,1664,1152 noat/ooh-1.jpg
 P 110,1471,738,1121 noat/ooh-2.jpg
 P 880,1471,738,1121 noat/ooh-3.jpg
 P 264,2712,1200,900 noat/ooh-4.jpg
-S 3535 #f7f7f7
+S 3556 #f7f7f7
 T 263,80,170,21 fl #2f2f2f :: Vending Machine
-T 483,80,630,126 fb #2f2f2f :: Developed as part of a social media campaign to increase brand awareness, the custom vending machine was designed for placement in popular podcast studios and creative agency offices, rather than direct-to-consumer use.\nWorking alongside the Lead Designer, I created a 3D concept in Blender, inspired by the NOAT pouch packaging. We then collaborated with a specialist supplier to bring the concept to life, producing a fully customised vending machine for the brand.
-P 264,263,506,900 noat/vm-front.jpg
-M 958,263,506,900 assets/noat/vm-product.mp4
-P 264,1283,507,900 noat/vm-side.jpg
-P 958,1283,506,900 noat/vm-silhouette.jpg
-P 540,2303,648,1152 noat/vm-ortho.jpg
+T 483,80,630,147 fb #2f2f2f :: Developed as part of a social media campaign to increase brand awareness, the custom vending machine was designed for placement in popular podcast studios and creative agency offices, rather than direct-to-consumer use.\n\nWorking alongside the Lead Designer, I created a 3D concept in Blender, inspired by the NOAT pouch packaging. We then collaborated with a specialist supplier to bring the concept to life, producing a fully customised vending machine for the brand.
+P 264,284,506,900 noat/vm-front.jpg
+M 958,284,506,900 assets/noat/vm-product.mp4
+P 264,1304,507,900 noat/vm-side.jpg
+P 958,1304,506,900 noat/vm-silhouette.jpg
+P 540,2324,648,1152 noat/vm-ortho.jpg
 ''')
 
 PAGES['threshold-network'] = dict(
