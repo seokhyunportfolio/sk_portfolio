@@ -42,8 +42,21 @@ def fmt(n):
 def load():
     data = {}
     for f in sorted(os.listdir(os.path.join(HERE, 'web11'))):
-        if f.endswith('.json'):
+        if f.startswith('b') and f.endswith('.json'):
             data.update(json.load(open(os.path.join(HERE, 'web11', f))))
+    # Figma line separators (shift+enter) were lost in the export; restore them by matching the text
+    key = lambda t: re.sub(r'\s+', ' ', t.replace('\u200b', '')).strip()
+    fixes = {key(t): t for t in json.load(open(os.path.join(HERE, 'web11', 'linebreaks.json')))}
+    def walk(items):
+        for it in items:
+            if it[0] == 'T' and key(it[5]) in fixes and fixes[key(it[5])] != it[5]:
+                it[5] = fixes[key(it[5])]
+                it[12] = 0 if it[12] else it[12]
+            elif it[0] == 'C':
+                walk(it[6])
+    for page in data.values():
+        for sec in page['secs']:
+            walk(sec[4])
     return data
 
 def slugify(s):
