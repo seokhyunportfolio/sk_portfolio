@@ -166,22 +166,41 @@ def parse_sections(spec, figma=False, eager=False):
             href = args[0]
             e = (f'<a class="a btn fade" href="{href}" target="_blank" rel="noopener" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};'
                  f'display:grid;place-items:center;border:1px solid currentColor;border-radius:99px;color:#f3f3f3;font-size:calc(16*var(--u))">{esc(txt)}</a>')
-        elif kind == 'CAR':
+        elif kind in ('CAR', 'GCAR'):
             # CAR x,y,w,h gap=G cells=w1,w2,.. names=n1,n2,..
+            # GCAR x,y,w,h gap=G igap=g iw=W ch=H lh=L align=l|r ... :: label::n1;n2;n3 || label::...   (cells are labelled groups)
             kv = dict(a.split('=', 1) for a in args)
             gap = float(kv.get('gap', 0)) * k
-            ws = [float(v) * k for v in kv['cells'].split(',')]
-            names = kv['names'].split(',')
             ch = float(kv.get('ch', h / k)) * k
-            cells = ''.join(
-                f'<div class="cell" style="width:calc({fmt(cw)}*var(--u))">{placeholder(0,0,cw,ch,n).replace("class=\"a ", "class=\"a cellin ")}</div>'
-                for cw, n in zip(ws, names))
-            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(ws))) if kv.get('dots', '1') == '1' else ''
-            nt = f';--nt:{fmt(float(kv["nt"]) * k)}' if 'nt' in kv else ''
+            if kind == 'CAR':
+                ws = [float(v) * k for v in kv['cells'].split(',')]
+                names = kv['names'].split(',')
+                cells = ''.join(
+                    f'<div class="cell" style="width:calc({fmt(cw)}*var(--u))">{placeholder(0,0,cw,ch,n).replace("class=\"a ", "class=\"a cellin ")}</div>'
+                    for cw, n in zip(ws, names))
+                n_cells = len(ws)
+            else:
+                iw, ig, lh = float(kv['iw']) * k, float(kv['igap']) * k, float(kv['lh']) * k
+                groups = [g.split('::') for g in txt.split(' || ')]
+                lab_st = f'--fs:{fmt(14*k)};--lh:{fmt(18.2*k)};--ls:{fmt(-.28*k)};color:#8a8a8a;height:calc({fmt(lh)}*var(--u));text-align:{"right" if kv.get("align") == "r" else "left"}'
+                cells = ''
+                for lab, ns in groups:
+                    ns = ns.split(';')
+                    gw = len(ns) * iw + (len(ns) - 1) * ig
+                    imgs = ''.join(f'<div class="gi" style="width:calc({fmt(iw)}*var(--u))">{placeholder(0,0,iw,ch,n).replace("class=\"a ", "class=\"a cellin ")}</div>' for n in ns)
+                    cells += (f'<div class="cell grp" style="width:calc({fmt(gw)}*var(--u));height:auto">'
+                              f'<p class="f R glab" style="{lab_st}">{esc(lab)}</p>'
+                              f'<div class="gim" style="gap:calc({fmt(ig)}*var(--u));height:calc({fmt(ch)}*var(--u))">{imgs}</div></div>')
+                n_cells = len(groups)
+            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(n_cells)) if kv.get('dots', '1') == '1' else ''
             side = f' side-{kv["side"]}' if 'side' in kv else ''
-            e = (f'<div class="a car fade{side}" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};--gap:{fmt(gap)};--ch:{fmt(ch)}{nt}" aria-roledescription="carousel">'
-                 f'<div class="track">{cells}</div>{nav_html()}'
-                 f'{f"<div class=dots>{dots}</div>" if dots else ""}</div>')
+            if 'nt' in kv:  # Figma carousels: dots sit above Previous / Next
+                nav = (f'<div class="navw" style="margin-top:calc({fmt((float(kv["nt"]) - 20) * k)}*var(--u))">'
+                       f'{f"<div class=dots>{dots}</div>" if dots else ""}{nav_html()}</div>')
+            else:
+                nav = nav_html() + (f'<div class=dots>{dots}</div>' if dots else '')
+            e = (f'<div class="a car fade{side}" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};--gap:{fmt(gap)};--ch:{fmt(ch)}" aria-roledescription="carousel">'
+                 f'<div class="track">{cells}</div>{nav}</div>')
         elif kind == 'MCAR':
             # MCAR x,y,w,h :: title::text::image || ...   (text column 330, image 723x850 beside it)
             slides = [[p.strip() for p in s.split('::')] for s in txt.split(' || ')]

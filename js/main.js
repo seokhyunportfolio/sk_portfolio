@@ -176,6 +176,7 @@
         tr.scrollTo({ left: cells[i].offsetLeft - tr.offsetLeft, behavior: rm ? 'auto' : 'smooth' });
         dots.forEach((d, k) => d.classList.toggle('on', k === i));
       };
+      dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
       car.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
       car.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
       tr.addEventListener('scroll', () => {

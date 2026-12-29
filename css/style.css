@@ -222,3 +222,10 @@ p{margin:0}
 .snd{all:unset;position:absolute;right:calc(8*var(--u));bottom:calc(8*var(--u));z-index:3;width:calc(14*var(--u));height:calc(14*var(--u));min-width:16px;min-height:16px;padding:4px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;display:grid;place-items:center;opacity:.8;transition:opacity .2s}
 .snd:hover{opacity:1}.snd svg{width:100%;height:100%}
 .snd:focus-visible{outline:1px solid #fff}
+.car .navw{display:flex;flex-direction:column;align-items:center;gap:calc(7.3*var(--u))}
+.car.side-l .navw{align-self:flex-start}.car.side-r .navw{align-self:flex-end}
+.car .navw .nav{margin-top:0}
+.car .navw .dots{position:static;margin:0;width:auto!important;justify-content:center;gap:calc(5.1*var(--u))}
+.car .navw .dots i{cursor:pointer}.car .navw .dots i.on{background:#000}
+.car .cell.grp{height:auto}.car .gim{display:flex}.car .gi{position:relative;height:100%;flex:none}
+.car .glab{margin:0}

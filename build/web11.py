@@ -34,7 +34,12 @@ NOAT_NAMES = {'NOAT carousel motion': 'noat/carousel-motion.mp4', 'Pack in Trey'
               'Display on counter 03': 'noat/display-counter-3.jpg', 'Orange Market': 'noat/pos-orange-market.jpg',
               'Leaflet': 'noat/pos-leaflet.jpg', 'IMG_0164': 'noat/pos-booth.jpg', 'Countermat': 'noat/pos-countermat.jpg'}
 
-MISSING = {}  # slug -> [file names still needed]
+MISSING = {}
+# sections whose Figma bottom padding is 240 (reduced to 180 on the site)
+PAD240 = {'threshold-network': ('14', '04', '06', '05'), 'imone-korean-bbq': ('Section 2', 'Section 3', 'Section 8'),
+          'rok-army-summer': ('Section 7',), 'samsung-gamer-training': ('Section 4', 'Section 13'),
+          'rood-collective': ('Section 3', 'Section 4', 'Section 5', 'Section 7'), 'itv-competition': ('Section 4',),
+          'g12-studios': ('Section 2',), 'posters': ('Section 8',)}  # slug -> [file names still needed]
 
 def fmt(n):
     return ('%.1f' % n).rstrip('0').rstrip('.')
@@ -110,8 +115,29 @@ def text_line(it, dx=0, dy=0):
     txt = s.replace('\u200b', '').replace('\n', '\\n')
     return f'TX {fmt(x+dx)},{fmt(y+dy)},{fmt(w)},{fmt(h)} {fam} {fmt(fs)} {fmt(lh)} {fmt(ls)} {col} {align} :: {txt}'
 
+GROUPS = {  # tested-across-the-funnel carousels: (label top offset, gap between groups, label alignment)
+    3554: (31, 40, 'r'), 6056: (32, 68, 'l')}
+
+def gcar_line(slug, it):
+    _, x, y, w, h, cells, bx, by = it
+    lh, gap, align = GROUPS[y]
+    groups = []
+    for cw, lab in cells:
+        stage, kind = re.match(r'(\w+) (video|static)', lab).groups()
+        g = f'{stage} · {kind.capitalize()}'
+        k, ref = asset_name(slug, lab, kind == 'video')
+        need(slug, ref)
+        if not groups or groups[-1][0] != g:
+            groups.append((g, []))
+        groups[-1][1].append(ref)
+    side = 'l' if abs(bx - x) < 30 else 'r'
+    return (f'GCAR {fmt(x)},{fmt(y - lh)},{fmt(w)},{fmt(by + 47 - y + lh)} gap={gap} igap=26 iw=308 ch={fmt(h)} lh={lh} '
+            f'nt={fmt(by - (y + h))} side={side} align={align} :: ' + ' || '.join(f'{g}::{";".join(ns)}' for g, ns in groups))
+
 def car_line(slug, it):
     _, x, y, w, h, cells, bx, by = it
+    if y in GROUPS and slug == 'noat':
+        return gcar_line(slug, it)
     names = []
     for cw, lab in cells:
         k, ref = asset_name(slug, lab, '· video' in lab)
@@ -121,7 +147,7 @@ def car_line(slug, it):
         names.append(ref)
     side = 'l' if abs(bx - x) < 30 else 'r'
     nt = by - (y + h)
-    return (f'CAR {fmt(x)},{fmt(y)},{fmt(w)},{fmt(by + 47 - y)} gap=20 ch={fmt(h)} nt={fmt(nt)} side={side} dots=0 '
+    return (f'CAR {fmt(x)},{fmt(y)},{fmt(w)},{fmt(by + 47 - y)} gap=20 ch={fmt(h)} nt={fmt(nt)} side={side} '
             f'cells={",".join(fmt(c[0]) for c in cells)} names={",".join(names)}')
 
 def items(slug, its, out, dx=0, dy=0):
@@ -193,14 +219,16 @@ def apply(PAGES):
         i0, i1 = secs.index(pt), secs.index(ft)
         for s in secs[i0 + 1:i1]:
             bg = s[2] or D['bg']
+            if s[0] in PAD240.get(slug, ()):  # 240 bottom spacing is now 180
+                s[1] -= 60
             lines.append(f'S {fmt(s[1])} {bg}')
             if s[3]:
                 c, w = s[3]
                 ws = w if isinstance(w, list) else [w] * 4
                 if ws[0]:
-                    lines.append(f'L 20,0,1688,1 {c}')
+                    lines.append(f'L 0,0,1728,1 {c}')
                 if ws[2]:
-                    lines.append(f'L 20,{fmt(s[1]-1)},1688,1 {c}')
+                    lines.append(f'L 0,{fmt(s[1]-1)},1728,1 {c}')
             items(slug, s[4], lines)
         P['body'] = '\n'.join(lines)
         P['figma'] = True
