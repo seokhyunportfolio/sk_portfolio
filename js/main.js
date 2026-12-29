@@ -113,6 +113,15 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     root.querySelectorAll('.fade').forEach(el => io.observe(el));
     cleanups.push(() => io.disconnect());
+    // an element at the very bottom of a section starts pushed down by the fade and clipped by the section,
+    // so the observer never sees it: fall back to its position while scrolling
+    let pend = [...root.querySelectorAll('.fade')], fq = 0;
+    const fcheck = () => { fq = 0; const lim = innerHeight * .92;
+      pend = pend.filter(el => { if (el.classList.contains('in')) return false; if (el.getBoundingClientRect().top < lim) { el.classList.add('in'); io.unobserve(el); return false; } return true; });
+      if (!pend.length) removeEventListener('scroll', fon); };
+    const fon = () => { if (!fq) fq = requestAnimationFrame(fcheck); };
+    addEventListener('scroll', fon, { passive: true }); setTimeout(fon, 600);
+    cleanups.push(() => removeEventListener('scroll', fon));
 
     grows = [...root.querySelectorAll('.grow')];
     const abs = root.querySelector('.ab-photo');
