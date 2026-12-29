@@ -448,3 +448,7 @@ ABOUT = dict(
            'W:312506_1a53220c42df41d7bee53b99e8a5595d~mv2.png', 'W:312506_b651c7fdb90d425e90788ae28fb0c5bf~mv2.png',
            'W:312506_1a53220c42df41d7bee53b99e8a5595d~mv2.png'],
 )
+
+# Web 1.1 (Figma) layouts replace the project bodies above
+import web11 as _w11
+_w11.apply(PAGES)

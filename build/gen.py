@@ -67,6 +67,10 @@ def placeholder(x, y, w, h, name, fx=''):
     """Grey box. If assets/<name> exists the real image is used instead."""
     path = os.path.join(ROOT, 'assets', name)
     if os.path.exists(path):
+        if name.endswith(('.mp4', '.webm')):
+            pst = name.rsplit('.', 1)[0] + '-poster.jpg'
+            pst = 'assets/' + pst if os.path.exists(os.path.join(ROOT, 'assets', pst)) else None
+            return box(x, y, w, h, fx, inner=media_vid('assets/' + name, pst))
         return box(x, y, w, h, fx, inner=f'<img src="{{ROOT}}assets/{name}" alt="" loading="lazy">')
     return box(x, y, w, h, 'ph', f'', inner='') .replace('class="a ph"', f'class="a ph {fx}" data-name="{esc(name)}"')
 
@@ -168,7 +172,9 @@ def parse_sections(spec, figma=False, eager=False):
                 f'<div class="cell" style="width:calc({fmt(cw)}*var(--u))">{placeholder(0,0,cw,ch,n).replace("class=\"a ", "class=\"a cellin ")}</div>'
                 for cw, n in zip(ws, names))
             dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(len(ws))) if kv.get('dots', '1') == '1' else ''
-            e = (f'<div class="a car fade" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};--gap:{fmt(gap)};--ch:{fmt(ch)}" aria-roledescription="carousel">'
+            nt = f';--nt:{fmt(float(kv["nt"]) * k)}' if 'nt' in kv else ''
+            side = f' side-{kv["side"]}' if 'side' in kv else ''
+            e = (f'<div class="a car fade{side}" style="--x:{fmt(x)};--y:{fmt(y)};--w:{fmt(w)};--hh:{fmt(h)};--gap:{fmt(gap)};--ch:{fmt(ch)}{nt}" aria-roledescription="carousel">'
                  f'<div class="track">{cells}</div>{nav_html()}'
                  f'{f"<div class=dots>{dots}</div>" if dots else ""}</div>')
         elif kind == 'MCAR':
