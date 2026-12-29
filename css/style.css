@@ -229,3 +229,6 @@ p{margin:0}
 .car .navw .dots i{cursor:pointer}.car .navw .dots i.on{background:#000}
 .car .cell.grp{height:auto}.car .gim{display:flex}.car .gi{position:relative;height:100%;flex:none}
 .car .glab{margin:0}
+.stk{pointer-events:none}
+.stki{position:sticky;top:calc(min(calc(82*var(--u)),64px) + 14.6*var(--u));height:calc(var(--bh)*var(--u));pointer-events:none}.stki>*{pointer-events:auto}
+@media (max-width:700px){.stk,.cv>.stk{aspect-ratio:auto;display:flex;flex-direction:column;gap:14px}.stki{position:static;height:auto;display:contents}.stki>.a{position:relative;left:auto;top:auto;width:100%!important;height:auto}}

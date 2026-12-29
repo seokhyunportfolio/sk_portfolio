@@ -101,7 +101,19 @@ def parse_sections(spec, figma=False, eager=False):
         line = raw.strip()
         if not line or line.startswith('#'):
             continue
+        if line == 'GE':  # end of a sticky text group
+            g = cur.pop('grp')
+            inner = ''.join(e for _, _, e in sorted(g['els'], key=lambda t: (round(t[0] / 8), t[1])))
+            bh = max(y + h for y, _, _, h in [(t[0], t[1], t[2], t[3]) for t in g['hs']]) if g['hs'] else 0
+            e = (f'<div class="a stk" style="--x:0;--y:{fmt(g["y0"])};--w:1262;--hh:{fmt(g["stop"] - g["y0"])}">'
+                 f'<div class="stki" style="--bh:{fmt(bh)}">{inner}</div></div>')
+            cur['els'].append((g['y0'], 0, e))
+            continue
         kind, rest = line.split(' ', 1)
+        if kind == 'G':  # G top,stop: following elements stick under the header until their bottom reaches stop
+            y0, stop = (float(v) * k for v in rest.split(','))
+            cur['grp'] = {'y0': y0, 'stop': stop, 'els': [], 'hs': []}
+            continue
         if kind == 'S':
             parts = rest.split()
             if figma:
@@ -120,6 +132,8 @@ def parse_sections(spec, figma=False, eager=False):
         x, y, w, h = map(float, parts[0].split(','))
         y -= cur['top']
         x, y, w, h = x * k, y * k, w * k, h * k
+        if cur.get('grp'):
+            y -= cur['grp']['y0']
         args = parts[1:]
         fx = ' '.join(a[3:] for a in args if a.startswith('fx='))
         args = [a for a in args if not a.startswith('fx=')]
@@ -228,7 +242,10 @@ def parse_sections(spec, figma=False, eager=False):
                  f'{nav_html()}<div class="dots">{dots}</div></div>')
         else:
             raise ValueError(line)
-        cur['els'].append((y, x, e))
+        if cur.get('grp'):
+            cur['grp']['els'].append((y, x, e)); cur['grp']['hs'].append((y, x, e, h))
+        else:
+            cur['els'].append((y, x, e))
     return secs
 
 def nav_html():

@@ -35,6 +35,22 @@ NOAT_NAMES = {'NOAT carousel motion': 'noat/carousel-motion.mp4', 'Pack in Trey'
               'Leaflet': 'noat/pos-leaflet.jpg', 'IMG_0164': 'noat/pos-booth.jpg', 'Countermat': 'noat/pos-countermat.jpg'}
 
 MISSING = {}
+# copy that sticks under the header while its images scroll past (x range, y range, stop line), Figma px
+STICKY = {('noat', '02 / Digiral design'): [(0, 600, 770, 1210, 2117), (1150, 1728, 2365, 2850, 4102), (0, 600, 4865, 5280, 6604)],
+          ('noat', '03 / Retail & packaging'): [(0, 600, 6185, 6420, 7031)]}
+
+def stick(slug, name, lines):
+    for x0, x1, y0, y1, stop in STICKY.get((slug, name), ()):
+        grp = []
+        for ln in lines[:]:
+            if ln.startswith('TX '):
+                x, y = (float(v) for v in ln.split()[1].split(',')[:2])
+                if x0 <= x < x1 and y0 <= y <= y1:
+                    grp.append(ln); lines.remove(ln)
+        if grp:
+            top = min(float(l.split()[1].split(',')[1]) for l in grp)
+            lines += [f'G {fmt(top)},{fmt(stop)}'] + grp + ['GE']
+    return lines
 # sections whose Figma bottom padding is 240 (reduced to 180 on the site)
 PAD240 = {'threshold-network': ('14', '04', '06', '05'), 'imone-korean-bbq': ('Section 2', 'Section 3', 'Section 8'),
           'rok-army-summer': ('Section 7',), 'samsung-gamer-training': ('Section 4', 'Section 13'),
@@ -233,7 +249,9 @@ def apply(PAGES):
                     lines.append(f'L 0,0,1728,1 {c}')
                 if ws[2]:
                     lines.append(f'L 0,{fmt(s[1]-1)},1728,1 {c}')
-            items(slug, s[4], lines)
+            sl = []
+            items(slug, s[4], sl)
+            lines += stick(slug, s[0], sl)
         P['body'] = '\n'.join(lines)
         P['figma'] = True
         P['page_bg'] = D['bg']
