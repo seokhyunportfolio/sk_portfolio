@@ -171,18 +171,29 @@
       const cells = [...tr.children];
       const dots = [...car.querySelectorAll('.dots i')];
       let i = 0;
+      // when there are fewer dots than cells, a dot stands for a share of the scroll distance
+      const byPos = dots.length && dots.length !== cells.length;
+      const maxS = () => Math.max(1, tr.scrollWidth - tr.clientWidth);
+      const mark = () => {
+        const k = byPos ? Math.round(tr.scrollLeft / maxS() * (dots.length - 1)) : i;
+        dots.forEach((d, j) => d.classList.toggle('on', j === k));
+      };
       const go = n => {
         i = (n + cells.length) % cells.length;
         tr.scrollTo({ left: cells[i].offsetLeft - tr.offsetLeft, behavior: rm ? 'auto' : 'smooth' });
-        dots.forEach((d, k) => d.classList.toggle('on', k === i));
+        if (!byPos) mark();
       };
-      dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+      dots.forEach((d, k) => d.addEventListener('click', () => {
+        if (!byPos) return go(k);
+        const left = k / Math.max(1, dots.length - 1) * maxS();
+        tr.scrollTo({ left, behavior: rm ? 'auto' : 'smooth' });
+      }));
       car.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
       car.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
       tr.addEventListener('scroll', () => {
         let best = 0, bd = 1e9;
         cells.forEach((c, k) => { const d = Math.abs(c.offsetLeft - tr.offsetLeft - tr.scrollLeft); if (d < bd) { bd = d; best = k; } });
-        i = best; dots.forEach((d, k) => d.classList.toggle('on', k === i));
+        i = best; mark();
       }, { passive: true });
       car.tabIndex = 0;
       car.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });

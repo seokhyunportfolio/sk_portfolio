@@ -192,7 +192,7 @@ def parse_sections(spec, figma=False, eager=False):
                               f'<p class="f R glab" style="{lab_st}">{esc(lab)}</p>'
                               f'<div class="gim" style="gap:calc({fmt(ig)}*var(--u));height:calc({fmt(ch)}*var(--u))">{imgs}</div></div>')
                 n_cells = len(groups)
-            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(n_cells)) if kv.get('dots', '1') == '1' else ''
+            dots = ''.join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(int(kv.get('nd', n_cells)))) if kv.get('dots', '1') == '1' else ''
             side = f' side-{kv["side"]}' if 'side' in kv else ''
             if 'nt' in kv:  # Figma carousels: dots sit above Previous / Next
                 nav = (f'<div class="navw" style="margin-top:calc({fmt((float(kv["nt"]) - 20) * k)}*var(--u))">'

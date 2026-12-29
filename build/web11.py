@@ -115,6 +115,8 @@ def text_line(it, dx=0, dy=0):
     txt = s.replace('\u200b', '').replace('\n', '\\n')
     return f'TX {fmt(x+dx)},{fmt(y+dy)},{fmt(w)},{fmt(h)} {fam} {fmt(fs)} {fmt(lh)} {fmt(ls)} {col} {align} :: {txt}'
 
+NDOTS = {389: 11, 821: 2, 2416: 2, 3554: 4, 4916: 5, 6056: 6, 305: 3, 3854: 5}  # NOAT: dot count per carousel in Figma
+
 GROUPS = {  # tested-across-the-funnel carousels: (label top offset, gap between groups, label alignment)
     3554: (31, 40, 'r'), 6056: (32, 68, 'l')}
 
@@ -131,7 +133,8 @@ def gcar_line(slug, it):
             groups.append((g, []))
         groups[-1][1].append(ref)
     side = 'l' if abs(bx - x) < 30 else 'r'
-    return (f'GCAR {fmt(x)},{fmt(y - lh)},{fmt(w)},{fmt(by + 47 - y + lh)} gap={gap} igap=26 iw=308 ch={fmt(h)} lh={lh} '
+    nd = f' nd={NDOTS[y]}' if slug == 'noat' and y in NDOTS else ''
+    return (f'GCAR {fmt(x)},{fmt(y - lh)},{fmt(w)},{fmt(by + 47 - y + lh)} gap={gap} igap=26 iw=308 ch={fmt(h)} lh={lh}{nd} '
             f'nt={fmt(by - (y + h))} side={side} align={align} :: ' + ' || '.join(f'{g}::{";".join(ns)}' for g, ns in groups))
 
 def car_line(slug, it):
@@ -147,7 +150,8 @@ def car_line(slug, it):
         names.append(ref)
     side = 'l' if abs(bx - x) < 30 else 'r'
     nt = by - (y + h)
-    return (f'CAR {fmt(x)},{fmt(y)},{fmt(w)},{fmt(by + 47 - y)} gap=20 ch={fmt(h)} nt={fmt(nt)} side={side} '
+    nd = f' nd={NDOTS[y]}' if slug == 'noat' and y in NDOTS else ''
+    return (f'CAR {fmt(x)},{fmt(y)},{fmt(w)},{fmt(by + 47 - y)} gap=20 ch={fmt(h)} nt={fmt(nt)} side={side}{nd} '
             f'cells={",".join(fmt(c[0]) for c in cells)} names={",".join(names)}')
 
 def items(slug, its, out, dx=0, dy=0):
