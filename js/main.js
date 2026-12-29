@@ -165,6 +165,36 @@
       }
     }
 
+    // figures count up from zero (in their own format) the first time they scroll into view
+    const counts = [...root.querySelectorAll('.count')];
+    if (counts.length && !rm) {
+      const parse = el => {
+        const t = el.textContent.trim(), m = t.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
+        if (!m) return null;
+        const dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
+        return { pre: m[1], suf: m[3], to: parseFloat(m[2].replace(/,/g, '')), dec, comma, el };
+      };
+      const fmtN = (c, v) => {
+        let s = v.toFixed(c.dec);
+        if (c.comma) { const [a, b] = s.split('.'); s = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b ? '.' + b : ''); }
+        return c.pre + s + c.suf;
+      };
+      const items = counts.map(parse).filter(Boolean);
+      items.forEach(c => { c.el.textContent = fmtN(c, 0); });
+      const run = c => {
+        const t0 = performance.now(), dur = 1400;
+        const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          c.el.textContent = fmtN(c, c.to * e); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      };
+      const cio = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        const c = items.find(x => x.el === e.target); if (c) run(c);
+      }), { rootMargin: '0px 0px -10% 0px' });
+      items.forEach(c => cio.observe(c.el));
+      cleanups.push(() => cio.disconnect());
+    }
+
     // image carousels
     root.querySelectorAll('.car').forEach(car => {
       const tr = car.querySelector('.track');

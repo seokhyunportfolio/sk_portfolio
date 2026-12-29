@@ -143,7 +143,8 @@ def parse_sections(spec, figma=False, eager=False):
             fam, fs, lh, ls = STY[st]
             if figma:
                 fs, lh, ls = fs * k, lh * k, ls * k
-            e = box(x, y, w, h, f't f {fam} {fx or "fade"}',
+            cnt = ' count' if fs >= 80 and re.fullmatch(r'[+£$€−-]?\d[\d,]*(\.\d+)?[×x%kKmM]?', txt.strip()) else ''
+            e = box(x, y, w, h, f't f {fam} {fx or "fade"}{cnt}',
                     f'--fs:{fmt(fs)};--lh:{fmt(lh)};--ls:{fmt(ls)};color:{color};text-align:{align}',
                     text_html(txt))
         elif kind == 'I':
@@ -165,7 +166,8 @@ def parse_sections(spec, figma=False, eager=False):
         elif kind == 'TX':
             # TX x,y,w,h fam fs lh ls colour align :: text   (Figma px)
             fam, fs, lh, ls, color, align = args[0], float(args[1]), float(args[2]), float(args[3]), args[4], args[5]
-            e = box(x, y, w, h, f't f {fam} {fx or "fade"}',
+            cnt = ' count' if fs >= 80 and re.fullmatch(r'[+£$€−-]?\d[\d,]*(\.\d+)?[×x%kKmM]?', txt.strip()) else ''
+            e = box(x, y, w, h, f't f {fam} {fx or "fade"}{cnt}',
                     f'--fs:{fmt(fs * k)};--lh:{fmt(lh * k)};--ls:{fmt(ls * k)};color:{color};text-align:{align}',
                     text_html(txt))
         elif kind == 'BOX':
