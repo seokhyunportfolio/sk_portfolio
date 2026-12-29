@@ -257,6 +257,24 @@
       } else if (!v.paused) v.pause();
     }), { rootMargin: '0px 0px -10% 0px' });
     root.querySelectorAll('video[autoplay], video[data-lazy]').forEach(v => vio.observe(v));
+
+    // sound toggle on ad videos: they start muted, the small icon at the bottom right turns sound on
+    const ON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.5 6.5 0 0 1 0 9"/></svg>';
+    const OFF = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path d="M10.5 6l4 4M14.5 6l-4 4"/></svg>';
+    const snds = [...root.querySelectorAll('video[data-snd]')];
+    snds.forEach(v => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'snd'; b.setAttribute('aria-label', 'Turn sound on'); b.innerHTML = OFF;
+      b.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        const on = v.muted;
+        snds.forEach(o => { if (o !== v && !o.muted) { o.muted = true; o._snd.innerHTML = OFF; o._snd.setAttribute('aria-label', 'Turn sound on'); } });
+        v.muted = !on;
+        if (on) v.play().catch(() => {});
+        b.innerHTML = on ? ON : OFF; b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+      });
+      v._snd = b; v.parentNode.appendChild(b);
+    });
     cleanups.push(() => vio.disconnect());
   }
 

@@ -218,3 +218,7 @@ p{margin:0}
   .faces{display:none}
   .car .cell{height:62vw}
 }
+
+.snd{all:unset;position:absolute;right:calc(8*var(--u));bottom:calc(8*var(--u));z-index:3;width:calc(14*var(--u));height:calc(14*var(--u));min-width:16px;min-height:16px;padding:4px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;display:grid;place-items:center;opacity:.8;transition:opacity .2s}
+.snd:hover{opacity:1}.snd svg{width:100%;height:100%}
+.snd:focus-visible{outline:1px solid #fff}

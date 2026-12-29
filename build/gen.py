@@ -56,12 +56,13 @@ def text_html(t):
 def media_img(ref, alt='', lazy=True):
     return f'<img src="{img_url(ref)}" alt="{esc(alt)}"{" loading=\"lazy\"" if lazy else ""}>'
 
-def media_vid(ref, poster=None, rate=None, eager=False):
+def media_vid(ref, poster=None, rate=None, eager=False, snd=False):
     """eager: hero videos start as soon as the page opens; the rest start when scrolled into view."""
     p = f' poster="{img_url(poster)}"' if poster else ''
     r = f' data-rate="{rate}"' if rate else ''
     play = ' autoplay preload="auto"' if eager else ' data-lazy preload="none"'
-    return f'<video src="{vid_url(ref)}"{p}{r} muted loop playsinline{play}></video>'
+    sd = ' data-snd' if snd else ''
+    return f'<video src="{vid_url(ref)}"{p}{r}{sd} muted loop playsinline{play}></video>'
 
 def placeholder(x, y, w, h, name, fx=''):
     """Grey box. If assets/<name> exists the real image is used instead."""
@@ -74,7 +75,7 @@ def placeholder(x, y, w, h, name, fx=''):
         if name.endswith(('.mp4', '.webm')):
             pst = name.rsplit('.', 1)[0] + '-poster.jpg'
             pst = 'assets/' + pst if os.path.exists(os.path.join(ROOT, 'assets', pst)) else None
-            return box(x, y, w, h, fx, inner=media_vid('assets/' + name, pst))
+            return box(x, y, w, h, fx, inner=media_vid('assets/' + name, pst, snd=name.startswith('noat/ads/')))
         return box(x, y, w, h, fx, inner=f'<img src="{{ROOT}}assets/{name}" alt="" loading="lazy">')
     return box(x, y, w, h, 'ph', f'', inner='') .replace('class="a ph"', f'class="a ph {fx}" data-name="{esc(name)}"')
 

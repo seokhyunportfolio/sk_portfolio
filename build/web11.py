@@ -69,7 +69,7 @@ def asset_name(slug, label, video):
     if '/' in label and label.endswith('.jpg'):
         return 'P', label
     vid = bool(video) or 'video' in label
-    ad = re.search(r'\b((?:img|vv)\d+\.\d+a?)', label) or re.search(r'(Hook\d+)', label)
+    ad = re.search(r'\b((?:img|vv)\d+\.\d+[ab]?)', label) or re.search(r'(Hook\d+)', label)
     if slug == 'noat' and ad:
         name = f'noat/ads/{ad.group(1).lower().replace(".", "-")}' + ('.mp4' if vid else '.jpg')
     elif slug == 'noat' and (label in NOAT_NAMES or re.sub(r' \d$', '', label) in NOAT_NAMES):
