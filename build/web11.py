@@ -50,7 +50,8 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 def need(slug, name):
-    if not os.path.exists(os.path.join(ROOT, 'assets', name)):
+    if not os.path.exists(os.path.join(ROOT, 'assets', name)) and not (
+            name.endswith('.mp4') and os.path.exists(os.path.join(ROOT, 'assets', name[:-4] + '-poster.jpg'))):
         MISSING.setdefault(slug, [])
         if name not in MISSING[slug]:
             MISSING[slug].append(name)

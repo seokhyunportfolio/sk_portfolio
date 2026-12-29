@@ -66,6 +66,10 @@ def media_vid(ref, poster=None, rate=None, eager=False):
 def placeholder(x, y, w, h, name, fx=''):
     """Grey box. If assets/<name> exists the real image is used instead."""
     path = os.path.join(ROOT, 'assets', name)
+    if name.endswith('.mp4') and not os.path.exists(path):
+        pst = name[:-4] + '-poster.jpg'
+        if os.path.exists(os.path.join(ROOT, 'assets', pst)):  # video still missing: show its still frame
+            name, path = pst, os.path.join(ROOT, 'assets', pst)
     if os.path.exists(path):
         if name.endswith(('.mp4', '.webm')):
             pst = name.rsplit('.', 1)[0] + '-poster.jpg'
