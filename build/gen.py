@@ -389,7 +389,7 @@ def home():
 <main>
 <section class="cv" style="--h:798;background:#fff;border-bottom:.6px solid #2f2f2f">
 {box(0, 216, 1262, 252, '', inner=media_vid('V:312506_5c826d49abf04eb28d26c940d5406e97', 'W:312506_5c826d49abf04eb28d26c940d5406e97f000.jpg', eager=True))}
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ky( )n — Seokhyun Yoon, brand designer and 2D motion artist based in London</h1>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ky( )n — Seokhyun Yoon</h1>
 {box(571, 665, 118, 109, 'fit-contain face', inner=media_img('W:312506_704a09b36eca4ba79f89ecddec30fc5e~mv2.png', 'Illustrated self-portrait'))}
 </section>
 <section class="list" style="position:relative">
@@ -398,7 +398,7 @@ def home():
 </section>
 </main>
 {site_footer(root, FACES)}'''
-    return doc('Seokhyun Yoon — Brand Designer & 2D Motion Artist', body, root)
+    return doc('Seokhyun Yoon', body, root)
 
 def work():
     root = ''
