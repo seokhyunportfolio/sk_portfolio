@@ -18,7 +18,7 @@ ORDER = ['noat', 'threshold-network', 'imone-korean-bbq', 'rok-army-summer', 'sa
 
 LOREM = 'Lorem ipsum'
 VI4 = 'Visual Identity\nUX & UI Design\nArt Direction\nIllustration'
-NOAT5 = 'Data-informed Design\nVisual & Verbal Identity\nPackaging & Retail Design\nUX/UI Design\nArt Direction & Photography'
+NOAT5 = 'Brand Communication\nBrand Strategy\nPackaging & Retail Design\nArt Direction & Photography'
 
 def std(what, timeline, company=LOREM):
     return [[('Role', LOREM), ('Industry', LOREM), ('What I did', what)],

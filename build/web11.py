@@ -193,6 +193,9 @@ def items(slug, its, out, dx=0, dy=0):
             else:
                 items(slug, inner, out, x + dx, y + dy)
 
+# "What I did" lists that differ from the Figma export
+WHAT_I_DID = {'noat': 'Brand Communication\nBrand Strategy\nPackaging & Retail Design\nArt Direction & Photography'}
+
 def details(sec_items):
     cols = {}
     for it in sec_items:
@@ -227,6 +230,8 @@ def apply(PAGES):
         pt = next(s for s in secs if s[0] == 'Page title')
         ft = next(s for s in secs if s[0] == 'Page title (Footer)')
         P['details'] = details(pt[4])
+        if slug in WHAT_I_DID:
+            P['details'] = [[(k, WHAT_I_DID[slug] if k == 'What I did' else v) for k, v in col] for col in P['details']]
         big = [t for t in pt[4] if t[0] == 'T' and t[1] >= 580]
         ttl = next(t for t in big if t[6] > 40)
         P['title'] = title_parts(ttl)
